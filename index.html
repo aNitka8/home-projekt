@@ -53,10 +53,19 @@ ol b{display:block;color:var(--pine)}ol span{color:var(--soft);font-size:16px}
 footer{padding:30px 5vw;border-top:1px solid var(--line);color:var(--soft);font-size:14px;text-align:center}
 @media (max-width:760px){.hero,.two{grid-template-columns:1fr}.list{grid-template-columns:1fr}.list div{border-right:0;border-bottom:1px solid var(--line)}ol,ol[style]{grid-template-columns:1fr 1fr!important}nav{display:none}}
 @media (prefers-reduced-motion:reduce){.plan path,.plan rect,.plan line{animation:none;stroke-dashoffset:0}}
+.ceny{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--ochre);border-radius:6px;padding:26px 24px}
+.ceny .tag{display:inline-block;background:var(--pine);color:var(--bg);font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:2px;margin:0 0 12px}
+.ceny h2{margin-bottom:12px;max-width:none}
+.ceny ul{list-style:none;margin:18px 0;padding:0}
+.ceny li{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 18px;padding:12px 0;border-top:1px solid var(--line)}
+.ceny li b{color:var(--pine);white-space:nowrap}
+.ceny li small{display:block;color:var(--soft);font-size:14px}
+.ceny .note{margin:0 0 8px;font-weight:600}
+.ceny .src{margin:0;color:var(--soft);font-size:13px}
 </style>
 </head>
 <body>
-<header><b style="color:var(--pine);display:inline-flex;align-items:baseline;gap:7px"><span style="font-family:'Caveat',cursive;font-style:italic;font-weight:600;font-size:2.4rem;letter-spacing:.03em">Home</span><span style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.2rem;letter-spacing:.02em">PROJEKT</span></b><nav><a href="#o-mnie">O mnie</a><a href="#zakres">Zakres</a><a href="#wspolpraca">Współpraca</a><a href="#kontakt">Kontakt</a></nav></header>
+<header><b style="color:var(--pine);display:inline-flex;align-items:baseline;gap:7px"><span style="font-family:'Caveat',cursive;font-style:italic;font-weight:600;font-size:2.4rem;letter-spacing:.03em">Home</span><span style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.2rem;letter-spacing:.02em">PROJEKT</span></b><nav><a href="#o-mnie">O mnie</a><a href="#zakres">Zakres</a><a href="#wspolpraca">Współpraca</a><a href="#ceny">Ceny w Polsce</a><a href="#kontakt">Kontakt</a></nav></header>
 <main>
 <div class="wrap hero">
 <div>
@@ -108,6 +117,20 @@ footer{padding:30px 5vw;border-top:1px solid var(--line);color:var(--soft);font-
 <li><b>Odbiór</b><span>Dopilnowuję formalności aż po odbiór obiektu.</span></li>
 </ol>
 </div></section>
+
+<section id="ceny"><div class="wrap" style="max-width:760px"><div class="ceny">
+<p class="tag">Ceny rynkowe w Polsce</p>
+<h2>Ile to kosztuje w Polsce?</h2>
+<p>Żeby łatwiej było zaplanować budżet – orientacyjne ceny spotykane na polskim rynku:</p>
+<ul>
+<li><span>Indywidualny projekt domu jednorodzinnego</span><b>ok. 15 000 – 30 000 zł</b></li>
+<li><span>Adaptacja projektu gotowego<small>bez ceny samego projektu z katalogu</small></span><b>ok. 2 500 – 7 000 zł</b></li>
+<li><span>Kierownik budowy<small>dom jednorodzinny, za całą usługę</small></span><b>ok. 6 900 – 9 600 zł</b></li>
+<li><span>Nadzór inwestorski<small>za usługę</small></span><b>ok. 3 300 – 4 800 zł</b></li>
+</ul>
+<p class="note">To nie jest cennik Home Projekt. Moje ceny ustalam indywidualnie – zadzwoń, a przygotuję wycenę dla Twojej inwestycji.</p>
+<p class="src">Dane orientacyjne na grudzień 2026, według serwisów Rankomat.pl i CenaUslug.pl. Nie stanowią oferty.</p>
+</div></div></section>
 
 <section id="kontakt"><div class="wrap contact">
 <h2>Porozmawiajmy o Twoim projekcie</h2>
