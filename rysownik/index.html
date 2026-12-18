@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1c6f7a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%231c6f7a%27/%3E%3Cpath%20d%3D%27M14%2016h36v34H14zM14%2033h36M34%2016v17M28%2033v17%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%274%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%277%27%20fill%3D%27%23f2b705%27/%3E%3C/svg%3E">
+<title>Rysownik HOME PROJEKT</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.45 system-ui,sans-serif;color:#14302f;background-color:#eef0ed;background-image:linear-gradient(rgba(28,111,122,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(28,111,122,.08) 1px,transparent 1px);background-size:22px 22px}
+header{background:#1c6f7a;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}header b{font-size:1.15rem}header button{border:0;border-radius:20px;padding:8px 14px;color:#1c6f7a;font-size:.9rem}.steps{margin:0 2px 8px;font-size:.82rem;color:#4d7176}
+main{max-width:760px;margin:0 auto;padding:10px 12px 100px}
+button,input,select,textarea{font:inherit;color:#14302f;border:1px solid rgba(28,111,122,.4);border-radius:12px;background:#fff;padding:10px}
+button{cursor:pointer;font-weight:600}
+.row{display:flex;gap:8px;margin-top:8px}.row>*{flex:1;min-width:0}.row>.fix{flex:none;align-self:flex-end}
+#msg{min-height:1.45em;margin:8px 2px;color:#1c6f7a;font-weight:600}
+.board{position:relative}#plan{display:block;width:100%;height:52vh;min-height:300px;touch-action:none;user-select:none}
+#empty{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#56706f;pointer-events:none}
+#badge{width:max-content;margin:4px 0 0 auto;background:#1c6f7a;color:#fff;border-radius:20px;padding:4px 14px;font-weight:700;font-size:.9rem}.card{background:#fff;border-radius:14px;padding:12px;margin-top:10px}.card input,.card select{width:100%}
+label{display:block;font-size:.85rem;color:#4d6664}
+summary{font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse}td{padding:4px 0;border-bottom:1px solid #e3ebea}td:last-child{text-align:right}.sum td{font-weight:700}
+textarea{width:100%;min-height:80px}
+.note{font-size:.85rem;color:#4d6664}
+#planBtn{display:block;width:100%;margin-bottom:10px;border:2px solid #1c6f7a}#photo{display:block;width:100%;border-radius:10px;margin-top:8px}
+.out{margin:0 0 8px}.out input{min-width:0}
+.sumcard{margin:0 0 10px}#total{background:#1c6f7a;color:#fff;border-radius:10px;padding:10px 12px;font-size:1.25rem;font-weight:800;margin-bottom:6px}#total small{display:block;font-size:.85rem;font-weight:400}
+#selected{margin:0 0 10px;border:1px solid #1c6f7a}tr.edit{cursor:pointer}
+.tabs{display:flex;gap:6px;margin-bottom:8px}.tabs [data-floor].on{background:#1c6f7a;color:#fff}.tabs #clear{margin-left:auto}
+.pm{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid #e3ebea}.pm span{flex:1}.pm.has span{font-weight:700}.pm b{min-width:1.4em;text-align:center}.pm button{width:46px;height:42px;font-size:1.4rem;line-height:1;padding:0}.pm button:disabled{opacity:.3}#chips:not(.all) .pm.more:not(.has){display:none}
+button.link{background:none;border:0;color:#1c6f7a;text-decoration:underline;padding:8px 2px}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:4px;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -2px 10px rgba(28,111,122,.15)}
+.bar button{flex:1;max-width:120px;min-width:0;border:0;background:none;color:#1c6f7a;font-size:.72rem;line-height:1.2;padding:4px 2px}.bar span{display:block;font-size:1.35rem;line-height:1.7rem}
+</style>
+</head>
+<body>
+<header><b>Rysownik HOME PROJEKT</b><button id="send" type="button">✉️ Wyślij do projektantki</button></header>
+<main>
+<p class="steps">1. Dodaj pokoje → 2. Ustaw je → 3. Wyślij</p>
+<div class="tabs"><button type="button" data-floor="0">Parter</button><button type="button" data-floor="1">Piętro</button><button id="clear" type="button">🗑 Od nowa</button></div>
+<div class="board"><svg id="plan" role="img" aria-label="Twój rzut"></svg>
+<p id="empty">🎙️ Powiedz po kolei:<br>„budynek dziesięć na osiem”<br>„salon pięć na cztery w lewym górnym rogu”<br>„kuchnia po prawej od salonu”</p></div>
+<div id="badge"></div>
+<p id="msg" aria-live="polite"></p>
+<div id="selected" class="card" hidden>
+  <b>✏️ <span id="selName"></span></b>
+  <form id="selForm"><div class="row"><label>Szerokość (m)<input id="selW" inputmode="decimal"></label><label>Długość (m)<input id="selH" inputmode="decimal"></label><button class="fix">Popraw</button></div></form>
+  <div class="row"><label>Rodzaj pomieszczenia<select id="selType"></select></label></div>
+  <div class="row"><button type="button" data-open="drzwi">+ Drzwi</button><button type="button" data-open="okno">+ Okno</button><button id="selTurn" type="button">⟳ Obróć</button></div>
+  <div class="row"><button id="selCopy" type="button">⧉ Jeszcze raz</button><button id="selDel" type="button">🗑 Usuń</button></div>
+  <details><summary>Która ściana na drzwi i okno</summary>
+  <div class="row"><select id="openSide" aria-label="Która ściana"><option value="">wybierz za mnie</option><option value="gora">ściana górna</option><option value="dol">ściana dolna</option><option value="lewo">ściana lewa</option><option value="prawo">ściana prawa</option></select><button id="selClear" type="button">Bez okien i drzwi</button></div>
+  </details>
+  <p class="note">Możesz też przesunąć pokój palcem, a żółtym kółkiem zmienić wielkość.</p>
+</div>
+<div class="card"><b>Pomieszczenia</b> <span class="note">– „−” wyrzuca, „+” dodaje</span>
+  <div id="chips"></div><button id="moreBtn" type="button" class="link">Więcej…</button></div>
+
+<form id="outForm" class="card out"><b>Wymiary budynku (m)</b> <span class="note">– nieobowiązkowe</span>
+  <div class="row"><input id="outW" inputmode="decimal" placeholder="szerokość" aria-label="Szerokość budynku"><input id="outH" inputmode="decimal" placeholder="długość" aria-label="Długość budynku"><button class="fix">Ustaw</button><button id="outOff" type="button" class="fix" aria-label="Usuń obrys" hidden>✕</button></div>
+  <div class="note" id="outInfo"></div></form>
+<div class="card sumcard"><div id="total" aria-live="polite"></div><table id="list"></table></div>
+<button id="planBtn" type="button" hidden>📷 Wczytaj gotowy rzut ze zdjęcia</button><input id="planFile" type="file" accept="image/*" hidden>
+<details id="photoBox" class="card" hidden open><summary>Twoje zdjęcie rzutu</summary><img id="photo" alt="Wczytany rzut"></details>
+<div id="samples" class="card"><b>Gotowe domy</b> <span class="note">– wybierz, potem wyrzuć lub dołóż pomieszczenia</span>
+  <div class="row"><button type="button" data-sample="parter">🏠 Dom parterowy</button><button type="button" data-sample="pietro">🏡 Dom z piętrem</button></div></div>
+
+<details class="card"><summary>⌨️ Wpisz polecenie i jak mówić</summary>
+<form id="textForm" class="row"><input id="text" placeholder="np. kuchnia 3 na 4 po prawej" aria-label="Polecenie"><button class="fix">Rysuj</button></form>
+<p class="note">„budynek 10 na 8” · „salon w lewym górnym rogu” · „łazienka obok kuchni” · „dwie sypialnie” · „łazienka 2 na 2 pod kuchnią” · „okno w salonie na górze” · „powiększ salon na 6 na 4” · „obróć garaż” · „piętro” · „dom ma 12 metrów szerokości” · „usuń łazienkę” · „cofnij”</p></details>
+
+<div class="card"><b>Kilka pytań</b> <span class="note">(nieobowiązkowe)</span>
+  <div class="row"><label>Działka<select id="plot" data-name="Działka"><option value="">wybierz</option><option>mam działkę</option><option>szukam działki</option></select></label>
+  <label>Dach<select id="roof" data-name="Dach"><option value="">wybierz</option><option>dwuspadowy</option><option>czterospadowy</option><option>płaski</option><option>jeszcze nie wiem</option></select></label></div>
+  <div class="row"><label>Ogrzewanie<select id="heat" data-name="Ogrzewanie"><option value="">wybierz</option><option>pompa ciepła</option><option>gaz</option><option>inne</option><option>jeszcze nie wiem</option></select></label>
+  <label>Budowa<select id="when" data-name="Kiedy budowa"><option value="">wybierz</option><option>jak najszybciej</option><option>w ciągu roku</option><option>później</option></select></label></div></div>
+
+<div class="card"><label>Imię i telefon<input id="who" autocomplete="name"></label>
+<label>Uwagi i marzenia: działka, dach, ogrzewanie…<textarea id="notes"></textarea></label>
+<div class="row"><button id="mail" type="button">✉️ E-mail</button><button id="save" type="button">💾 Zapisz obrazek</button></div></div>
+<p class="note">To szkic pomysłu, nie projekt budowlany. Rysunek i dane zostają w Twoim telefonie, dopóki sam ich nie wyślesz. Mowę zamienia na tekst usługa przeglądarki (np. Google), a wczytane zdjęcie rzutu czyta sztuczna inteligencja w Cloudflare – może się mylić. Gotowe projekty są chronione prawem autorskim: zmiany w nich wprowadza projektant za zgodą autora.</p>
+<p class="note"><a href="../" style="color:#1c6f7a">← Strona HOME PROJEKT</a></p>
+</main>
+<nav class="bar"><button id="addBtn" type="button"><span>＋</span>Dodaj pokój</button><button id="photoBtn" type="button"><span>📷</span>Zdjęcie rzutu</button><button id="sizeBtn" type="button"><span>📐</span>Popraw wymiary</button><button id="mic" type="button"><span>🎙️</span>Powiedz, co dodać</button><button id="undo" type="button"><span>↶</span>Cofnij</button></nav>
+<script src="parser.js"></script>
+<script src="rysownik.js"></script>
+</body>
+</html>
