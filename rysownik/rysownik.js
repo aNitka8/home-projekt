@@ -4,10 +4,10 @@
   var PHONE = '+48 602 847 698', MAIL = 'aanita@onet.pl';
   /* pierwsze 13 widać od razu, reszta pod „Więcej…” */
   var TYPES = [['salon', 'Salon', 5, 4], ['kuchnia', 'Kuchnia', 3.5, 3], ['lazienka', 'Łazienka', 2.5, 2], ['sypialnia', 'Sypialnia', 3.5, 3.5], ['pokoj', 'Pokój', 3, 3.5],
-    ['garderoba', 'Garderoba', 2, 1.8], ['kotlownia', 'Pom. techniczne', 2, 2], ['wc', 'WC', 1.2, 1.5], ['korytarz', 'Korytarz', 1.5, 4], ['wiatrolap', 'Wiatrołap', 2, 1.8], ['schody', 'Schody', 1.2, 3],
+    ['garderoba', 'Garderoba', 2, 1.8], ['kotlownia', 'Pom. techniczne', 2, 2], ['wc', 'WC', 1.2, 1.5], ['korytarz', 'Korytarz', 1.5, 4], ['hol', 'Hol', 2.5, 3], ['wiatrolap', 'Wiatrołap', 2, 1.8], ['schody', 'Schody', 1.2, 3],
     ['garaz', 'Garaż', 3.5, 6], ['taras', 'Taras', 4, 3], ['spizarnia', 'Spiżarnia', 1.5, 1.5], ['gabinet', 'Gabinet', 3, 2.5], ['jadalnia', 'Jadalnia', 3, 3]];
   var COLORS = { salon: '#d8efe9', jadalnia: '#d8efe9', kuchnia: '#fdeccb', spizarnia: '#fdeccb', lazienka: '#dbe8f8', wc: '#dbe8f8', sypialnia: '#f6e0e6', pokoj: '#e8e2f4', gabinet: '#e8e2f4',
-    garderoba: '#e4f0d4', taras: '#e4f0d4', korytarz: '#eeeeea', wiatrolap: '#eeeeea', schody: '#eeeeea', kotlownia: '#f1ead9', garaz: '#e3e6e8' };
+    garderoba: '#e4f0d4', taras: '#e4f0d4', korytarz: '#eeeeea', wiatrolap: '#eeeeea', hol: '#eeeeea', schody: '#eeeeea', kotlownia: '#f1ead9', garaz: '#e3e6e8' };
   var ASK = ['plot', 'roof', 'heat', 'when'];
   /* gotowe domy: lista pomieszczeń na piętrach; układ liczy arrange() */
   var SAMPLES = {
@@ -28,7 +28,7 @@
   /* układa piętro w porządny prostokąt: większe pokoje u góry, mniejsze na dole, w środku korytarz */
   function arrange(f) {
     var here = onFloor(f).filter(function (r) { return !r.corr; });
-    var outside = { garaz: 1, taras: 1 }, small = { lazienka: 1, wc: 1, kotlownia: 1, garderoba: 1, spizarnia: 1, wiatrolap: 1, schody: 1 };
+    var outside = { garaz: 1, taras: 1 }, small = { lazienka: 1, wc: 1, kotlownia: 1, garderoba: 1, spizarnia: 1, wiatrolap: 1, hol: 1, schody: 1 };
     var top = [], bottom = [], extra = [];
     here.forEach(function (r) { (outside[r.key] ? extra : small[r.key] ? bottom : top).push(r); });
     var HT = 4, HB = 3;
@@ -282,6 +282,25 @@
     r.x = r1(r.x + (c.side === 'prawo' ? c.by : c.side === 'lewo' ? -c.by : 0));
     r.y = r1(r.y + (c.side === 'dol' ? c.by : c.side === 'gora' ? -c.by : 0));
     clamp(r); sel = r.id; return 'Przesunęłam: ' + label(r) + '.';
+  }
+  /* strzałki: o pół metra, a gdy obok stoi inny pokój – zamiana miejscami (albo przeskok za niego) */
+  var DIR = { lewo: [-1, 0], prawo: [1, 0], gora: [0, -1], dol: [0, 1] };
+  function step(r, side) {
+    var d = DIR[side], x = r.x, y = r.y, n = neighbour(r, side);
+    if (!n) {
+      r.x = r1(x + d[0] * 0.5); r.y = r1(y + d[1] * 0.5);
+      var other = onFloor(r.f).filter(function (q) { return q !== r && hits(r, q); })[0];
+      if (!other) return within(r);
+      n = other; r.x = x; r.y = y;
+    }
+    var nx = n.x, ny = n.y; /* 1. zamiana kolejności w rzędzie */
+    if (side === 'lewo') { r.x = nx; n.x = r1(nx + r.w); } else if (side === 'prawo') { n.x = x; r.x = r1(x + n.w); }
+    else if (side === 'gora') { r.y = ny; n.y = r1(ny + r.h); } else { n.y = y; r.y = r1(y + n.h); }
+    if (free(r) && free(n)) return true;
+    n.x = nx; n.y = ny; r.x = x; r.y = y;
+    place(r, n, side); r.x = r1(r.x); r.y = r1(r.y); /* 2. przeskok za sąsiada */
+    if (within(r)) return true;
+    r.x = x; r.y = y; return false;
   }
   function undo() { if (!past.length) return 'Nie ma czego cofać.'; var last = JSON.parse(past.pop()); rooms = last.rooms; outline = last.outline; sel = null; return 'Cofnęłam.'; }
   function command(text) { say(window.parse(text).map(act).join(' ')); draw(); }
@@ -541,7 +560,7 @@
   /* ręcznie: jedno dotknięcie = pomieszczenie typowej wielkości */
   function val(id) { return parseFloat($(id).value.replace(',', '.')) || 0; }
   TYPES.filter(function (t) { return t[0] !== 'korytarz'; }).forEach(function (t, i) {
-    var row = document.createElement('div'); row.className = i > 6 ? 'pm more' : 'pm';
+    var row = document.createElement('div'); row.className = i > 9 ? 'pm more' : 'pm';
     function mk(tag, text, attr) { var e = document.createElement(tag); e.textContent = text; if (attr) e.setAttribute(attr, t[0]); row.appendChild(e); return e; }
     mk('span', t[1]);
     var less = mk('button', '−', 'data-del'), n = mk('b', '0', 'data-count'), more = mk('button', '+', 'data-add');
@@ -572,13 +591,30 @@
   });
   $('outForm').addEventListener('submit', function (e) { e.preventDefault(); $('outW').blur(); $('outH').blur(); say(act({ do: 'obrys', w: val('outW'), h: val('outH') })); draw(); });
   $('outOff').addEventListener('click', function () { say(act({ do: 'obrys', w: null })); $('outW').value = $('outH').value = ''; draw(); });
-  TYPES.forEach(function (t) { var o = document.createElement('option'); o.value = t[0]; o.textContent = t[1]; $('selType').appendChild(o); });
+  TYPES.forEach(function (t) { var o = document.createElement('option'); o.value = t[0]; o.textContent = t[1]; $('selType').appendChild(o); $('newType').appendChild(o.cloneNode(true)); });
   $('selType').addEventListener('change', function () {
     var r = byId(sel), t = TYPES.filter(function (x) { return x[0] === $('selType').value; })[0];
     if (!r || !t) return;
     snapshot(); r.key = t[0]; r.name = t[1]; say('Zmieniłam na: ' + label(r) + '.'); draw();
   });
   $('selForm').addEventListener('submit', function (e) { e.preventDefault(); $('selW').blur(); $('selH').blur(); say(act({ do: 'rozmiar', room: null, w: val('selW'), h: val('selH') })); draw(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-move]'), function (b) {
+    b.addEventListener('click', function () {
+      var r = byId(sel); if (!r) return;
+      snapshot(); r = byId(sel);
+      if (step(r, b.getAttribute('data-move'))) say('Przesunęłam: ' + label(r) + '.'); else { past.pop(); say('Nie ma tam miejsca w budynku.'); }
+      draw();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-beside]'), function (b) {
+    b.addEventListener('click', function () {
+      var r = byId(sel); if (!r) return;
+      var t = TYPES.filter(function (x) { return x[0] === $('newType').value; })[0];
+      snapshot(); var said = add({ key: t[0], name: t[1] }, null, null, b.getAttribute('data-beside'), byId(r.id), null);
+      if (sel === r.id) past.pop();
+      say(said); draw();
+    });
+  });
   $('selTurn').addEventListener('click', function () { say(act({ do: 'obroc', room: null })); draw(); });
   $('selCopy').addEventListener('click', function () {
     var r = byId(sel); if (!r) return;

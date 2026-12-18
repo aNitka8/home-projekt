@@ -32,6 +32,7 @@ textarea{width:100%;min-height:80px}
 button.link{background:none;border:0;color:#1c6f7a;text-decoration:underline;padding:8px 2px}
 .bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:4px;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -2px 10px rgba(28,111,122,.15)}
 .bar button{flex:1;max-width:120px;min-width:0;border:0;background:none;color:#1c6f7a;font-size:.72rem;line-height:1.2;padding:4px 2px}.bar span{display:block;font-size:1.35rem;line-height:1.7rem}
+.arrows{margin-top:4px}.arrows button{font-size:1.3rem;padding:6px}
 </style>
 </head>
 <body>
@@ -45,6 +46,8 @@ button.link{background:none;border:0;color:#1c6f7a;text-decoration:underline;pad
 <p id="msg" aria-live="polite"></p>
 <div id="selected" class="card" hidden>
   <b>✏️ <span id="selName"></span></b>
+  <label>Przesuń ten pokój</label><div class="row arrows"><button type="button" data-move="lewo" aria-label="Przesuń w lewo">←</button><button type="button" data-move="gora" aria-label="Przesuń w górę">↑</button><button type="button" data-move="dol" aria-label="Przesuń w dół">↓</button><button type="button" data-move="prawo" aria-label="Przesuń w prawo">→</button></div>
+  <div class="row"><label>Dodaj obok niego<select id="newType"></select></label></div><div class="row arrows"><button type="button" data-beside="lewo" aria-label="Dodaj w lewo">←</button><button type="button" data-beside="gora" aria-label="Dodaj w górę">↑</button><button type="button" data-beside="dol" aria-label="Dodaj w dół">↓</button><button type="button" data-beside="prawo" aria-label="Dodaj w prawo">→</button></div>
   <form id="selForm"><div class="row"><label>Szerokość (m)<input id="selW" inputmode="decimal"></label><label>Długość (m)<input id="selH" inputmode="decimal"></label><button class="fix">Popraw</button></div></form>
   <div class="row"><label>Rodzaj pomieszczenia<select id="selType"></select></label></div>
   <div class="row"><button type="button" data-open="drzwi">+ Drzwi</button><button type="button" data-open="okno">+ Okno</button><button id="selTurn" type="button">⟳ Obróć</button></div>
