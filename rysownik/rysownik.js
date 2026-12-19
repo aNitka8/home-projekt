@@ -93,7 +93,7 @@
     }
   }
   function label(r) {
-    var same = rooms.filter(function (x) { return x.key === r.key; });
+    var same = rooms.filter(function (x) { return x.name === r.name; });
     return r.name + (same.length > 1 ? ' ' + (same.indexOf(r) + 1) : '');
   }
   function sizeOk(w, h) { return w >= 0.8 && h >= 0.8 && w <= 30 && h <= 30; }
@@ -391,7 +391,7 @@
     });
     var r = byId(sel);
     $('selected').hidden = !r;
-    if (r) { $('selName').textContent = label(r); $('selW').value = len(r.w); $('selH').value = len(r.h); $('selType').value = r.key; }
+    if (r) { $('selName').textContent = label(r); $('nameIn').value = r.name; $('selW').value = len(r.w); $('selH').value = len(r.h); $('selType').value = r.key; }
     var n = rooms.filter(function (r) { return r.key !== 'taras'; }).length, taras = rooms.filter(function (r) { return r.key === 'taras'; }).reduce(function (a, r) { return a + r.w * r.h; }, 0);
     $('total').textContent = 'Powierzchnia razem: ' + num(area(rooms)) + ' m²';
     var small = document.createElement('small');
@@ -539,7 +539,7 @@
   $('photoBtn').addEventListener('click', function () { $('planBtn').click(); });
   $('sizeBtn').addEventListener('click', function () {
     var r = byId(sel) || onFloor(floor)[0]; if (!r) return say('Najpierw dodaj pomieszczenie.');
-    sel = r.id; draw(); $('selected').scrollIntoView({ block: 'center' }); say('Wpisz wymiary i naciśnij „Popraw”. Inny pokój: dotknij go na rysunku.');
+    sel = r.id; draw(); $('selected').scrollIntoView({ block: 'center' }); say('Zmień nazwę lub wymiary. Inny pokój: dotknij go na rysunku.');
   });
   $('mic').addEventListener('click', function () {
     if (!SR) { say('Ta przeglądarka nie słyszy mowy. Dotknij pola poniżej i użyj mikrofonu na klawiaturze telefonu.'); return; }
@@ -596,6 +596,12 @@
     var r = byId(sel), t = TYPES.filter(function (x) { return x[0] === $('selType').value; })[0];
     if (!r || !t) return;
     snapshot(); r.key = t[0]; r.name = t[1]; say('Zmieniłam na: ' + label(r) + '.'); draw();
+  });
+  $('nameForm').addEventListener('submit', function (e) {
+    e.preventDefault(); $('nameIn').blur();
+    var r = byId(sel), name = $('nameIn').value.trim().slice(0, 24); if (!r) return;
+    if (!name) { $('nameIn').value = r.name; return say('Wpisz nazwę pomieszczenia.'); }
+    snapshot(); byId(sel).name = name; say('Nazwa zmieniona na: ' + label(byId(sel)) + '.'); draw();
   });
   $('selForm').addEventListener('submit', function (e) { e.preventDefault(); $('selW').blur(); $('selH').blur(); say(act({ do: 'rozmiar', room: null, w: val('selW'), h: val('selH') })); draw(); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-move]'), function (b) {
