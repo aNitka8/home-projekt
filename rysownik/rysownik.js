@@ -424,6 +424,7 @@
     });
     var r = byId(sel);
     $('selected').hidden = !r;
+    $('hint').hidden = !!r;
     $('quick').hidden = !r; if (r) $('quickName').textContent = label(r);
     if (r) { $('selName').textContent = label(r); $('nameIn').value = r.name; $('selW').value = len(r.w); $('selH').value = len(r.h); $('selType').value = r.key; }
     var n = rooms.filter(function (r) { return r.key !== 'taras'; }).length, taras = rooms.filter(function (r) { return r.key === 'taras'; }).reduce(function (a, r) { return a + r.w * r.h; }, 0);
