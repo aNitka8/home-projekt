@@ -347,9 +347,9 @@
     all.forEach(function (r) {
       var x = r.x * S, y = r.y * S, w = r.w * S, h = r.h * S, name = label(r), cut = name.length > 11 ? name.indexOf(' ') : -1;
       var rows = (cut > 0 ? [name.slice(0, cut), name.slice(cut + 1)] : [name]).map(function (t) { return [t, 400]; }); /* długa nazwa w dwóch linijkach */
-      if (!brief) rows.push([len(r.w) + ' × ' + len(r.h) + ' m', 400]); /* na ekranie wymiary są w karteczce pokoju */
+      rows.push([len(r.w) + ' × ' + len(r.h) + ' m', 400]); /* wymiary pokoju także na ekranie */
       rows.push([num(r.w * r.h) + ' m²', brief ? 400 : 700]);
-      var size = Math.min((brief ? 18 : 15) * u, w / 7.5, h / (rows.length + 1.2));
+      var size = Math.min((brief ? 16 : 15) * u, w / 7.5, h / (rows.length + 1.2));
       rows.forEach(function (t, i) {
         svg.appendChild(node('text', { x: x + w / 2, y: y + h / 2 + (i - rows.length / 2 + 0.8) * size * 1.2, 'font-size': size, 'font-weight': t[1], 'font-family': 'sans-serif', 'text-anchor': 'middle', fill: '#14302f',
           stroke: COLORS[r.key] || '#eeeeea', 'stroke-width': size / 3, 'stroke-linejoin': 'round', 'paint-order': 'stroke', 'pointer-events': 'none' }, t[0]));
@@ -404,7 +404,7 @@
       var here = onFloor(f); if (!here.length) return;
       if (onFloor(1).length) row(f ? 'Piętro' : 'Parter', num(area(here)) + ' m²', 'sum');
       here.forEach(function (r) {
-        row(label(r), num(r.w * r.h) + ' m²  ✏️', 'edit');
+        row(label(r), len(r.w) + ' × ' + len(r.h) + ' m · ' + num(r.w * r.h) + ' m²  ✏️', 'edit');
         list.rows[list.rows.length - 1].addEventListener('click', function () { sel = r.id; floor = r.f; draw(); $('selected').scrollIntoView({ block: 'center' }); });
       });
     });
