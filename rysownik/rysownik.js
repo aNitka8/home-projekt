@@ -321,7 +321,7 @@
     all.forEach(function (r) {
       var g = node('g', { 'data-id': r.id }), x = r.x * S, y = r.y * S, w = r.w * S, h = r.h * S;
       g.appendChild(node('rect', { x: x, y: y, width: w, height: h, fill: COLORS[r.key] || '#eeeeea', stroke: '#17353a', 'stroke-width': 14 }));
-      if (marked === r.id) g.appendChild(node('rect', { x: x + 16, y: y + 16, width: Math.max(0, w - 32), height: Math.max(0, h - 32), fill: 'none', stroke: '#1c6f7a', 'stroke-width': 9, 'stroke-dasharray': '30 18', 'pointer-events': 'none' }));
+      if (marked === r.id) g.appendChild(node('rect', { x: x + 9, y: y + 9, width: Math.max(0, w - 18), height: Math.max(0, h - 18), fill: 'none', stroke: '#1c6f7a', 'stroke-width': 6, 'stroke-dasharray': '30 18', 'pointer-events': 'none' }));
       if (r.key === 'schody') for (var k = 1, n = Math.round(Math.max(w, h) / 28); k < n; k++)
         g.appendChild(node('path', { d: h > w ? 'M' + x + ' ' + (y + k * h / n) + 'h' + w : 'M' + (x + k * w / n) + ' ' + y + 'v' + h, stroke: '#9aa5a8', 'stroke-width': 4, fill: 'none' }));
       svg.appendChild(g);
@@ -343,11 +343,20 @@
         }
       });
     });
+    /* wymiary pokoju przy ścianach, w tym samym stylu co wymiar zewnętrzny: szerokość przy górnej ścianie, długość przy lewej */
+    all.forEach(function (r) {
+      var x = r.x * S, y = r.y * S, w = r.w * S, h = r.h * S, fs = Math.min(12 * u, w / 7, h / 7), e = 17 * u + 14, t = 4 * u, k = 10 * u;
+      if (fs < 6 * u) return; /* pokój za mały na wymiary */
+      var col = '#a33a10', halo = COLORS[r.key] || '#eeeeea', ft = { 'font-size': fs, 'font-family': 'sans-serif', fill: col, 'text-anchor': 'middle', stroke: halo, 'stroke-width': fs / 3.5, 'stroke-linejoin': 'round', 'paint-order': 'stroke', 'pointer-events': 'none' };
+      svg.appendChild(node('path', { d: 'M' + (x + k) + ' ' + (y + e) + 'H' + (x + w - k) + 'M' + (x + k) + ' ' + (y + e - t) + 'v' + 2 * t + 'M' + (x + w - k) + ' ' + (y + e - t) + 'v' + 2 * t +
+        'M' + (x + e) + ' ' + (y + e + k) + 'V' + (y + h - k) + 'M' + (x + e - t) + ' ' + (y + e + k) + 'h' + 2 * t + 'M' + (x + e - t) + ' ' + (y + h - k) + 'h' + 2 * t, stroke: col, 'stroke-width': 1.6 * u, fill: 'none', 'pointer-events': 'none' }));
+      svg.appendChild(node('text', Object.assign({ x: x + w / 2, y: y + e - t - 2 * u }, ft), len(r.w) + ' m'));
+      svg.appendChild(node('text', Object.assign({ transform: 'translate(' + (x + e - t - 2 * u) + ' ' + (y + (e + k + h - k) / 2) + ') rotate(-90)' }, ft), len(r.h) + ' m'));
+    });
     /* napisy na wierzchu, z białą obwódką, żeby łuk drzwi ich nie przecinał */
     all.forEach(function (r) {
       var x = r.x * S, y = r.y * S, w = r.w * S, h = r.h * S, name = label(r), cut = name.length > 11 ? name.indexOf(' ') : -1;
       var rows = (cut > 0 ? [name.slice(0, cut), name.slice(cut + 1)] : [name]).map(function (t) { return [t, 400]; }); /* długa nazwa w dwóch linijkach */
-      rows.push([len(r.w) + ' × ' + len(r.h) + ' m', 400]); /* wymiary pokoju także na ekranie */
       rows.push([num(r.w * r.h) + ' m²', brief ? 400 : 700]);
       var size = Math.min((brief ? 16 : 15) * u, w / 7.5, h / (rows.length + 1.2));
       rows.forEach(function (t, i) {
