@@ -67,6 +67,20 @@
     return { do: 'nieznane', text: s };
   }
 
+  /* „garaż 4x7, kuchnia 3 na 4 i łazienka 2x2” → osobne polecenia. Kawałek bez własnego pokoju (np. „po prawej”) dopina się do poprzedniego. */
+  var DIMS = /\d\s*(?:metr[a-zó]*|cm|centymetr[a-zó]*|m(?![a-z]))?\s*(?:na|x|×|razy|\*)\s*\d/;
+  function pieces(x) {
+    var out = [];
+    x.split(/(\s*,\s*|\n|\s+i\s+)/).forEach(function (p, i, all) {
+      if (i % 2) return; /* nieparzyste to separatory */
+      p = p.trim(); if (!p) return;
+      var sep = all[i - 1] || '', r = find(p), withRoom = r.length > 0, startsRoom = withRoom && /^([2-6]\s*)?$/.test(p.slice(0, r[0].at));
+      var begin = !out.length || (withRoom && DIMS.test(p)) || (startsRoom && !/^\s+i\s+$/.test(sep));
+      if (begin) out.push(p); else out[out.length - 1] += ' ' + p;
+    });
+    return out;
+  }
+
   g.roomType = function (name) {
     var s = String(name).toLowerCase();
     if (/dzienn/.test(s)) return { key: 'salon', name: 'Salon' };
@@ -74,7 +88,7 @@
   };
   g.parse = function (text) {
     var s = numbers(String(text).toLowerCase());
-    return s.split(/\.(?!\d)|;|potem|następnie|oraz|i dodaj|dodaj jeszcze/).map(function (x) { return x.trim(); }).filter(Boolean).map(function (x) {
+    return s.split(/\.(?!\d)|;|potem|następnie|oraz|i dodaj|dodaj jeszcze/).map(function (x) { return x.trim(); }).filter(Boolean).reduce(function (acc, x) { return acc.concat(pieces(x)); }, []).map(function (x) {
       var c = one(x);
       if (c.do === 'dodaj' && !c.ref) { /* „w lewym górnym rogu”, „na dole po prawej” */
         var v = /g[óo]r/.test(x) ? 'gora' : /dol|dół/.test(x) ? 'dol' : null, h = /lew/.test(x) ? 'lewo' : /praw/.test(x) ? 'prawo' : null;
