@@ -20,15 +20,15 @@ button{cursor:pointer;font-weight:600}
 #badge{width:max-content;margin:4px 0 0 auto;background:#1c6f7a;color:#fff;border-radius:20px;padding:4px 14px;font-weight:700;font-size:.9rem}.card{background:#fff;border-radius:14px;padding:12px;margin-top:10px}.card input,.card select{width:100%}
 label{display:block;font-size:.85rem;color:#4d6664}
 summary{font-weight:700;cursor:pointer}
-table{width:100%;border-collapse:collapse}td{padding:4px 0;border-bottom:1px solid #e3ebea}td:last-child{text-align:right}.sum td{font-weight:700}
+table{width:100%;border-collapse:collapse}td{padding:2px 0;border-bottom:1px solid #e3ebea}#list{font-size:.88rem}td:last-child{text-align:right}.sum td{font-weight:700}
 textarea{width:100%;min-height:80px}
 .note{font-size:.85rem;color:#4d6664}
 #planBtn{display:block;width:100%;margin-bottom:10px;border:2px solid #1c6f7a}#photo{display:block;width:100%;border-radius:10px;margin-top:8px}
 .out{margin:0 0 8px}.out input{min-width:0}
-.sumcard{margin:0 0 10px}#total{background:#1c6f7a;color:#fff;border-radius:10px;padding:10px 12px;font-size:1.25rem;font-weight:800;margin-bottom:6px}#total small{display:block;font-size:.85rem;font-weight:400}
+.sumcard{margin:0 0 10px}#total{background:#1c6f7a;color:#fff;border-radius:10px;padding:7px 12px;font-size:1.1rem;font-weight:800;margin-bottom:6px}#total small{display:block;font-size:.85rem;font-weight:400}
 #selected{margin:0 0 10px;border:1px solid #1c6f7a}tr.edit{cursor:pointer}
 .tabs{display:flex;gap:6px;margin-bottom:8px}.tabs [data-floor].on{background:#1c6f7a;color:#fff}.tabs #clear{margin-left:auto}
-.pm{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid #e3ebea}.pm span{flex:1}.pm.has span{font-weight:700}.pm b{min-width:1.4em;text-align:center}.pm button{width:46px;height:42px;font-size:1.4rem;line-height:1;padding:0}.pm button:disabled{opacity:.3}#chips:not(.all) .pm.more:not(.has){display:none}
+.pm{display:flex;align-items:center;gap:3px;padding:2px 3px 2px 8px;border:1px solid #dbe6e5;border-radius:10px;background:#fafcfc;min-width:0}.pm span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.86rem}.pm.has{background:#e6f3f4;border-color:#1c6f7a}.pm.has span{font-weight:700}.pm b{min-width:1.1em;text-align:center;font-size:.9rem}.pm button{width:32px;height:32px;font-size:1.1rem;line-height:1;padding:0;border-radius:9px}.pm button:disabled{opacity:.3}#chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:6px}@media(min-width:560px){#chips{grid-template-columns:repeat(3,minmax(0,1fr))}}#chips:not(.all) .pm.more:not(.has){display:none}
 button.link{background:none;border:0;color:#1c6f7a;text-decoration:underline;padding:8px 2px}
 .bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:4px;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -2px 10px rgba(28,111,122,.15)}
 .bar button{flex:1;max-width:120px;min-width:0;border:0;background:none;color:#1c6f7a;font-size:.72rem;line-height:1.2;padding:4px 2px}.bar span{display:block;font-size:1.35rem;line-height:1.7rem}
@@ -103,8 +103,8 @@ button.link{background:none;border:0;color:#1c6f7a;text-decoration:underline;pad
 <p class="note"><a href="../" style="color:#1c6f7a">← Strona HOME PROJEKT</a></p>
 </main>
 <nav class="bar"><button id="addBtn" type="button"><span>＋</span>Dodaj pokój</button><button id="photoBtn" type="button"><span>📷</span>Zdjęcie rzutu</button><button id="sizeBtn" type="button"><span>✏️</span>Edytuj pokój</button><button id="mic" type="button"><span>🎙️</span>Powiedz, co dodać</button><button id="undo" type="button"><span>↶</span>Cofnij</button></nav>
-<script src="parser.js?v=0.18.0"></script>
-<script src="rysownik.js?v=0.18.0"></script>
+<script src="parser.js?v=0.19.0"></script>
+<script src="rysownik.js?v=0.19.0"></script>
 <script>
 /* dym z komina: ciagla smuga z wielu malych, polprzezroczystych punktow (tylko ozdoba) */
 (function(){

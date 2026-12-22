@@ -595,7 +595,7 @@
   TYPES.filter(function (t) { return t[0] !== 'korytarz'; }).forEach(function (t, i) {
     var row = document.createElement('div'); row.className = i > 9 ? 'pm more' : 'pm';
     function mk(tag, text, attr) { var e = document.createElement(tag); e.textContent = text; if (attr) e.setAttribute(attr, t[0]); row.appendChild(e); return e; }
-    mk('span', t[1]);
+    mk('span', t[1]); row.title = t[1];
     var less = mk('button', '−', 'data-del'), n = mk('b', '0', 'data-count'), more = mk('button', '+', 'data-add');
     less.type = more.type = 'button'; less.setAttribute('aria-label', 'Usuń: ' + t[1]); more.setAttribute('aria-label', 'Dodaj: ' + t[1]);
     less.addEventListener('click', function () {
