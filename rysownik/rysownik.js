@@ -424,6 +424,7 @@
     });
     var r = byId(sel);
     $('selected').hidden = !r;
+    $('quick').hidden = !r; if (r) $('quickName').textContent = label(r);
     if (r) { $('selName').textContent = label(r); $('nameIn').value = r.name; $('selW').value = len(r.w); $('selH').value = len(r.h); $('selType').value = r.key; }
     var n = rooms.filter(function (r) { return r.key !== 'taras'; }).length, taras = rooms.filter(function (r) { return r.key === 'taras'; }).reduce(function (a, r) { return a + r.w * r.h; }, 0);
     $('total').textContent = 'Powierzchnia razem: ' + num(area(rooms)) + ' m²';
@@ -637,6 +638,7 @@
     snapshot(); byId(sel).name = name; say('Nazwa zmieniona na: ' + label(byId(sel)) + '.'); draw();
   });
   $('selForm').addEventListener('submit', function (e) { e.preventDefault(); $('selW').blur(); $('selH').blur(); say(act({ do: 'rozmiar', room: null, w: val('selW'), h: val('selH') })); draw(); });
+  $('quickEdit').addEventListener('click', function () { $('selected').scrollIntoView({ block: 'center' }); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-move]'), function (b) {
     b.addEventListener('click', function () {
       var r = byId(sel); if (!r) return;
