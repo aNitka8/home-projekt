@@ -33,10 +33,26 @@ button.link{background:none;border:0;color:#1c6f7a;text-decoration:underline;pad
 .bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:4px;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -2px 10px rgba(28,111,122,.15)}
 .bar button{flex:1;max-width:120px;min-width:0;border:0;background:none;color:#1c6f7a;font-size:.72rem;line-height:1.2;padding:4px 2px}.bar span{display:block;font-size:1.35rem;line-height:1.7rem}
 .arrows{margin-top:4px}.arrows button{font-size:1.3rem;padding:6px}
+
+/* DEKORACJA: miniaturka domu z wizytowki, kopcacy komin, sloneczko i sniegi (tylko ozdoba) */
+.scena{position:relative;height:130px;background:linear-gradient(#dff0f3,#f4fafb);border-bottom:1px solid #cfe3e7;overflow:hidden}
+.scena svg{display:block;width:100%;height:100%}
+.scena .promienie{transform-box:fill-box;transform-origin:center;animation:kreci 18s linear infinite}
+.scena .tarcza{transform-box:fill-box;transform-origin:center;animation:puls 4s ease-in-out infinite}
+.scena canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+@keyframes kreci{to{transform:rotate(360deg)}}@keyframes puls{50%{transform:scale(1.08)}}
+.snieg-strony{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:60}
+.snieg-strony .sn{position:absolute;top:-6vh;color:#5d9fb3;text-shadow:0 0 4px #fff,0 0 8px rgba(255,255,255,.7);opacity:0;font-size:var(--s);line-height:1;animation:spad var(--t) linear var(--d) infinite;will-change:transform}
+@keyframes spad{0%{transform:translate(0,0) rotate(0);opacity:0}6%{opacity:.85}50%{transform:translate(var(--x),56vh) rotate(180deg)}94%{opacity:.85}100%{transform:translate(calc(var(--x)*-.5),112vh) rotate(360deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.snieg-strony{display:none}.scena .promienie,.scena .tarcza{animation:none}.scena canvas{display:none}}
 </style>
 </head>
-<body>
-<header><b>Rysownik HOME PROJEKT</b><button id="send" type="button">✉️ Wyślij do projektantki</button></header>
+<body><div class="snieg-strony" aria-hidden="true"><span class="sn" style="left:74%;--s:16px;--t:21s;--d:-7s;--x:-10px">❅</span><span class="sn" style="left:84%;--s:28px;--t:19s;--d:-16s;--x:-22px">❆</span><span class="sn" style="left:79%;--s:22px;--t:16s;--d:-21s;--x:22px">❅</span><span class="sn" style="left:57%;--s:18px;--t:21s;--d:-20s;--x:-36px">❅</span><span class="sn" style="left:53%;--s:18px;--t:19s;--d:-15s;--x:-39px">❆</span><span class="sn" style="left:78%;--s:27px;--t:22s;--d:-21s;--x:9px">❅</span><span class="sn" style="left:41%;--s:22px;--t:23s;--d:-21s;--x:-14px">❄</span><span class="sn" style="left:8%;--s:19px;--t:15s;--d:-6s;--x:-37px">❆</span><span class="sn" style="left:47%;--s:15px;--t:21s;--d:-10s;--x:-14px">❆</span><span class="sn" style="left:35%;--s:19px;--t:11s;--d:-11s;--x:22px">❆</span><span class="sn" style="left:39%;--s:22px;--t:17s;--d:-12s;--x:-22px">❆</span><span class="sn" style="left:15%;--s:28px;--t:11s;--d:-11s;--x:35px">❆</span><span class="sn" style="left:88%;--s:22px;--t:24s;--d:-3s;--x:-37px">❄</span><span class="sn" style="left:12%;--s:15px;--t:23s;--d:-10s;--x:-45px">❄</span><span class="sn" style="left:53%;--s:18px;--t:16s;--d:-6s;--x:-21px">❆</span><span class="sn" style="left:84%;--s:20px;--t:18s;--d:-19s;--x:15px">❅</span><span class="sn" style="left:76%;--s:22px;--t:18s;--d:-9s;--x:17px">❄</span><span class="sn" style="left:2%;--s:21px;--t:17s;--d:-12s;--x:1px">❄</span><span class="sn" style="left:86%;--s:27px;--t:14s;--d:-0s;--x:24px">❆</span><span class="sn" style="left:57%;--s:25px;--t:16s;--d:-22s;--x:-25px">❅</span><span class="sn" style="left:94%;--s:23px;--t:18s;--d:-1s;--x:43px">❄</span><span class="sn" style="left:78%;--s:28px;--t:22s;--d:-9s;--x:14px">❅</span><span class="sn" style="left:55%;--s:22px;--t:17s;--d:-8s;--x:15px">❆</span><span class="sn" style="left:97%;--s:21px;--t:17s;--d:-0s;--x:5px">❅</span><span class="sn" style="left:42%;--s:16px;--t:12s;--d:-5s;--x:-5px">❆</span><span class="sn" style="left:37%;--s:28px;--t:20s;--d:-5s;--x:0px">❅</span><span class="sn" style="left:56%;--s:28px;--t:23s;--d:-10s;--x:37px">❅</span><span class="sn" style="left:97%;--s:27px;--t:20s;--d:-21s;--x:20px">❄</span><span class="sn" style="left:96%;--s:24px;--t:22s;--d:-0s;--x:-16px">❅</span><span class="sn" style="left:12%;--s:26px;--t:15s;--d:-18s;--x:-35px">❆</span><span class="sn" style="left:16%;--s:17px;--t:24s;--d:-6s;--x:-20px">❆</span><span class="sn" style="left:10%;--s:15px;--t:21s;--d:-24s;--x:-44px">❆</span><span class="sn" style="left:56%;--s:22px;--t:21s;--d:-11s;--x:-45px">❄</span><span class="sn" style="left:53%;--s:14px;--t:12s;--d:-4s;--x:13px">❄</span><span class="sn" style="left:3%;--s:23px;--t:23s;--d:-6s;--x:26px">❄</span><span class="sn" style="left:87%;--s:15px;--t:16s;--d:-11s;--x:-34px">❆</span><span class="sn" style="left:64%;--s:27px;--t:15s;--d:-0s;--x:40px">❄</span><span class="sn" style="left:1%;--s:21px;--t:24s;--d:-9s;--x:34px">❅</span><span class="sn" style="left:42%;--s:22px;--t:13s;--d:-23s;--x:-3px">❄</span><span class="sn" style="left:44%;--s:20px;--t:18s;--d:-24s;--x:12px">❅</span></div>
+<header><b>Rysownik HOME PROJEKT</b><button id="send" type="button">✉️ Wyślij do projektantki</button></header><div class="scena" aria-hidden="true"><svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMid meet">
+<defs><radialGradient id="sg" cx="40%" cy="40%"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f2b705"/></radialGradient></defs>
+<g transform="translate(335,40)"><g class="promienie" stroke="#f2b705" stroke-width="3" stroke-linecap="round"><line x1="0" y1="-20" x2="0" y2="-27" transform="rotate(0)"/><line x1="0" y1="-20" x2="0" y2="-27" transform="rotate(30)"/><line x1="0" y1="-20" x2="0" y2="-27" transform="rotate(60)"/><line x1="0" y1="-20" x2="0" y2="-27" transform="rotate(90)"/><line x1="0" y1="-20" x2="0" y2="-27" transform="rotate(120)"/><line x1="0" y1="-20" x2="0" y2="-27" transform="rotate(150)"/><line x1="0" y1="-20" x2="0" y2="-27" transform="rotate(180)"/><line x1="0" y1="-20" x2="0" y2="-27" transform="rotate(210)"/><line x1="0" y1="-20" x2="0" y2="-27" transform="rotate(240)"/><line x1="0" y1="-20" x2="0" y2="-27" transform="rotate(270)"/><line x1="0" y1="-20" x2="0" y2="-27" transform="rotate(300)"/><line x1="0" y1="-20" x2="0" y2="-27" transform="rotate(330)"/></g><circle class="tarcza" r="14" fill="url(#sg)"/></g>
+<image href="dom.png" x="60" y="28" width="215" height="98.9" preserveAspectRatio="xMidYMid meet"/>
+</svg><canvas class="dym"></canvas></div>
 <main>
 <p class="steps">1. Dodaj pokoje → 2. Ustaw je → 3. Wyślij</p>
 <div class="tabs"><button type="button" data-floor="0">Parter</button><button type="button" data-floor="1">Piętro</button><button id="clear" type="button">🗑 Od nowa</button></div>
@@ -89,5 +105,26 @@ button.link{background:none;border:0;color:#1c6f7a;text-decoration:underline;pad
 <nav class="bar"><button id="addBtn" type="button"><span>＋</span>Dodaj pokój</button><button id="photoBtn" type="button"><span>📷</span>Zdjęcie rzutu</button><button id="sizeBtn" type="button"><span>✏️</span>Edytuj pokój</button><button id="mic" type="button"><span>🎙️</span>Powiedz, co dodać</button><button id="undo" type="button"><span>↶</span>Cofnij</button></nav>
 <script src="parser.js"></script>
 <script src="rysownik.js"></script>
-</body>
+<script>
+/* dym z komina: ciagla smuga z wielu malych, polprzezroczystych punktow (tylko ozdoba) */
+(function(){
+var box=document.querySelector('.scena'),cv=box&&box.querySelector('canvas');
+if(!cv||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var ctx=cv.getContext('2d'),P=[],W=0,H=0,s=1,ox=0,oy=0,run=true,last=0,acc=0;
+function size(){W=box.clientWidth;H=box.clientHeight;cv.width=W;cv.height=H;s=Math.min(W/400,H/130);ox=(W-400*s)/2;oy=(H-130*s)/2;}
+size();window.addEventListener('resize',size);
+document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run){last=0;requestAnimationFrame(tick);}});
+var CX=167.1,CY=35.7; /* gorna krawedz komina na miniaturce (uklad 400x130) */
+function emit(){P.push({x:CX+(Math.random()-.5)*4,y:CY,age:0,life:240+Math.random()*100,r:1.2+Math.random()*1.1,ph:Math.random()*6.28,sp:.5+Math.random()*.5});}
+function step(dt){acc+=dt*1.5;while(acc>=1){emit();acc--;}
+ for(var i=P.length-1;i>=0;i--){var p=P[i];p.age+=dt;var u=p.age/p.life;if(u>=1){P.splice(i,1);continue;}
+  p.y-=(0.1+u*0.05)*dt*p.sp+0.03*dt;p.x+=(0.06+u*0.17)*dt+Math.sin(p.age*0.035+p.ph)*0.06*dt;}}
+function draw(){ctx.clearRect(0,0,W,H);
+ for(var i=0;i<P.length;i++){var p=P[i],u=p.age/p.life,r=(p.r+u*9)*s,al=Math.sin(Math.PI*Math.min(u*1.15,1))*0.22,x=ox+p.x*s,y=oy+p.y*s;
+  var g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(140,152,160,'+al+')');g.addColorStop(.6,'rgba(155,167,175,'+al*.55+')');g.addColorStop(1,'rgba(170,180,188,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,6.2832);ctx.fill();}}
+function tick(t){if(!run)return;var dt=last?Math.min((t-last)/16.7,3):1;last=t;step(dt);draw();requestAnimationFrame(tick);}
+for(var j=0;j<420;j++)step(1);draw();requestAnimationFrame(tick);
+})();
+</script></body>
 </html>
