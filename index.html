@@ -187,6 +187,27 @@ h2.rys-h .pod{text-decoration:underline;text-decoration-color:#c8942f;text-decor
 .o2 .lat{color:var(--ink)}
 .o2-karta .o2-pierwsze{color:#1b2e29;font-size:1.05rem;margin:6px 0 14px}
 </style>
+<style>
+/* Ceny: ten sam lekki styl */
+#ceny .ceny{background:none;border:0;border-radius:0;padding:0;text-align:center}
+#ceny .ceny .tag{background:none;color:#1c6f7a;font-family:Caveat,"Segoe Script",cursive;font-weight:600;font-size:clamp(1.8rem,4vw,2.4rem);letter-spacing:0;text-transform:none;padding:0;margin:0 0 4px;line-height:1}
+#ceny .ceny h2{color:var(--ink);font-weight:400;letter-spacing:-.035em;margin:0 auto 14px}
+#ceny .ceny .pod{text-decoration:underline;text-decoration-color:#c8942f;text-decoration-thickness:4px;text-underline-offset:8px;text-decoration-skip-ink:none}
+#ceny .ceny>p{color:#33463f;line-height:1.7}
+.c-biale{background:#fff;border:1px solid #cfe0de;border-radius:10px;box-shadow:0 3px 10px rgba(28,111,122,.08);padding:6px 24px;margin:24px 0;text-align:left}
+#ceny .ceny ul{margin:0}
+#ceny .ceny li{border-top:1px solid #e3ebea;padding:16px 0;align-items:center}
+#ceny .ceny li:first-child{border-top:0}
+#ceny .ceny li{flex-wrap:nowrap;gap:18px}#ceny .ceny li>span{flex:1}
+#ceny .ceny li>span{color:var(--ink);font-weight:500}
+#ceny .ceny li b{color:#1c6f7a;font-weight:500;font-size:1.05rem}
+#ceny .ceny li small{color:#6a7c76;font-weight:400}
+#ceny .ceny .note{font-weight:500;color:#1b2e29;max-width:62ch;margin:0 auto 12px;border-top:0;padding:0}
+#ceny .ceny .c-btn{display:inline-block;background:transparent;border:2px solid #1c6f7a;color:#1c6f7a;font-weight:600;padding:13px 26px;border-radius:3px;text-decoration:none}
+#ceny .ceny .c-btn:hover{background:#1c6f7a;color:#fff}
+#ceny .ceny .src{color:#6a7c76;margin-top:6px}
+@media(max-width:600px){.c-biale{padding:4px 16px}#ceny .ceny li{flex-direction:column;align-items:flex-start;gap:4px;flex-wrap:wrap}}
+</style>
 </head>
 <body><div class="snieg-strony" aria-hidden="true"><span class="sn" style="left:54%;--s:19px;--t:22s;--d:-13s;--x:36px">❅</span><span class="sn" style="left:28%;--s:29px;--t:23s;--d:-15s;--x:20px">❄</span><span class="sn" style="left:68%;--s:30px;--t:14s;--d:0s;--x:-44px">❅</span><span class="sn" style="left:9%;--s:27px;--t:13s;--d:-24s;--x:-16px">❄</span><span class="sn" style="left:56%;--s:15px;--t:22s;--d:-24s;--x:7px">❆</span><span class="sn" style="left:5%;--s:28px;--t:16s;--d:-17s;--x:18px">❆</span><span class="sn" style="left:84%;--s:17px;--t:16s;--d:0s;--x:-26px">❆</span><span class="sn" style="left:16%;--s:16px;--t:23s;--d:0s;--x:13px">❄</span><span class="sn" style="left:52%;--s:24px;--t:18s;--d:-4s;--x:-22px">❆</span><span class="sn" style="left:61%;--s:15px;--t:24s;--d:-7s;--x:-36px">❄</span><span class="sn" style="left:87%;--s:20px;--t:23s;--d:-21s;--x:29px">❆</span><span class="sn" style="left:16%;--s:16px;--t:19s;--d:-15s;--x:26px">❅</span><span class="sn" style="left:44%;--s:20px;--t:13s;--d:-17s;--x:7px">❅</span><span class="sn" style="left:58%;--s:25px;--t:19s;--d:-12s;--x:-5px">❅</span><span class="sn" style="left:35%;--s:26px;--t:11s;--d:-2s;--x:-25px">❆</span><span class="sn" style="left:1%;--s:29px;--t:18s;--d:-2s;--x:25px">❆</span><span class="sn" style="left:29%;--s:30px;--t:20s;--d:-19s;--x:-5px">❆</span><span class="sn" style="left:24%;--s:17px;--t:21s;--d:-5s;--x:35px">❅</span><span class="sn" style="left:45%;--s:24px;--t:23s;--d:-19s;--x:-6px">❄</span><span class="sn" style="left:22%;--s:17px;--t:12s;--d:-5s;--x:9px">❅</span><span class="sn" style="left:88%;--s:19px;--t:11s;--d:-21s;--x:21px">❆</span><span class="sn" style="left:53%;--s:21px;--t:13s;--d:-23s;--x:30px">❄</span><span class="sn" style="left:63%;--s:25px;--t:19s;--d:-12s;--x:40px">❄</span><span class="sn" style="left:21%;--s:21px;--t:19s;--d:-2s;--x:11px">❅</span><span class="sn" style="left:8%;--s:29px;--t:24s;--d:-9s;--x:-39px">❅</span><span class="sn" style="left:5%;--s:23px;--t:17s;--d:-7s;--x:-24px">❅</span><span class="sn" style="left:44%;--s:16px;--t:21s;--d:-4s;--x:-26px">❆</span><span class="sn" style="left:7%;--s:29px;--t:15s;--d:-4s;--x:38px">❆</span><span class="sn" style="left:4%;--s:29px;--t:14s;--d:-11s;--x:-26px">❅</span><span class="sn" style="left:63%;--s:27px;--t:20s;--d:-15s;--x:-6px">❄</span><span class="sn" style="left:18%;--s:22px;--t:23s;--d:-23s;--x:-44px">❅</span><span class="sn" style="left:92%;--s:18px;--t:11s;--d:-8s;--x:30px">❅</span><span class="sn" style="left:75%;--s:21px;--t:17s;--d:-8s;--x:42px">❅</span><span class="sn" style="left:18%;--s:18px;--t:13s;--d:-3s;--x:5px">❄</span><span class="sn" style="left:4%;--s:19px;--t:21s;--d:-14s;--x:-27px">❄</span><span class="sn" style="left:84%;--s:17px;--t:15s;--d:-4s;--x:-7px">❆</span><span class="sn" style="left:51%;--s:24px;--t:18s;--d:-7s;--x:34px">❄</span><span class="sn" style="left:24%;--s:19px;--t:24s;--d:-12s;--x:-20px">❆</span><span class="sn" style="left:78%;--s:15px;--t:22s;--d:-16s;--x:-38px">❄</span><span class="sn" style="left:60%;--s:26px;--t:24s;--d:-2s;--x:5px">❆</span><span class="sn" style="left:92%;--s:19px;--t:14s;--d:-8s;--x:44px">❆</span><span class="sn" style="left:96%;--s:24px;--t:11s;--d:-7s;--x:4px">❄</span><span class="sn" style="left:93%;--s:23px;--t:15s;--d:-16s;--x:25px">❅</span><span class="sn" style="left:70%;--s:17px;--t:20s;--d:-1s;--x:20px">❆</span><span class="sn" style="left:67%;--s:24px;--t:15s;--d:-9s;--x:44px">❆</span><span class="sn" style="left:98%;--s:30px;--t:19s;--d:-6s;--x:-37px">❆</span></div>
 <header><b style="color:var(--pine);display:inline-flex;align-items:baseline;gap:7px"><span style="font-family:'Caveat',cursive;font-style:italic;font-weight:600;font-size:2.4rem;letter-spacing:.03em">Home</span><span style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.2rem;letter-spacing:.02em">PROJEKT</span></b><nav><a href="#o-mnie">O mnie</a><a href="#zakres">Zakres</a><a href="#wspolpraca">Współpraca</a><a href="#ceny">Ceny w Polsce</a><a href="#kontakt">Kontakt</a></nav></header>
@@ -268,17 +289,17 @@ h2.rys-h .pod{text-decoration:underline;text-decoration-color:#c8942f;text-decor
 
 <section id="ceny"><div class="wrap" style="max-width:760px"><div class="ceny">
 <p class="tag">Ceny rynkowe w Polsce</p>
-<h2>Ile to kosztuje w Polsce?</h2>
+<h2>Ile to kosztuje <span class="pod">w Polsce</span>?</h2>
 <p>Żeby łatwiej było zaplanować budżet – orientacyjne ceny spotykane na polskim rynku:</p>
-<ul>
+<div class="c-biale"><ul>
 <li><span>Indywidualny projekt domu jednorodzinnego</span><b>ok. 15 000 – 30 000 zł</b></li>
 <li><span>Adaptacja projektu gotowego<small>bez ceny samego projektu z katalogu</small></span><b>ok. 2 500 – 7 000 zł</b></li>
 <li><span>Kierownik budowy<small>dom jednorodzinny, za całą usługę</small></span><b>ok. 6 900 – 9 600 zł</b></li>
 <li><span>Nadzór inwestorski<small>zakres ustalany z inwestorem</small></span><b>ok. 3 300 – 4 800 zł</b></li>
-</ul>
+</ul></div>
 <p class="note">To nie jest cennik Home Projekt. Moje ceny ustalam indywidualnie i różnią się od podanych. Zadzwoń, a przygotuję wycenę dla Twojej inwestycji.</p>
 <p>Cena zależy od rodzaju budynku, jego wielkości i stopnia skomplikowania, a także od działki i zakresu prac.</p>
-<p><a class="btn" href="tel:+48602847698">Zadzwoń po wycenę: <span style="white-space:nowrap">602 847 698</span></a></p>
+<p><a class="btn c-btn" href="tel:+48602847698">Zadzwoń po wycenę: <span style="white-space:nowrap">602 847 698</span></a></p>
 <p class="src">Dane orientacyjne na grudzień 2026, według serwisów Rankomat.pl i CenaUslug.pl. Nie stanowią oferty.</p>
 </div></div></section>
 
