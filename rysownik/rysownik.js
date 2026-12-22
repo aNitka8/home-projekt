@@ -343,15 +343,39 @@
         }
       });
     });
-    /* wymiary pokoju przy ścianach, w tym samym stylu co wymiar zewnętrzny: szerokość przy górnej ścianie, długość przy lewej */
+    /* wymiary pokoju przy ścianach, w stylu wymiaru zewnętrznego. Same wybierają ścianę i miejsce, gdzie nie ma drzwi, okna ani napisu pokoju. */
+    function ovl(A, B) { return Math.max(0, Math.min(A.x + A.w, B.x + B.w) - Math.max(A.x, B.x)) * Math.max(0, Math.min(A.y + A.h, B.y + B.h) - Math.max(A.y, B.y)); }
+    function blockers(r) { /* miejsca zajęte przy ścianach: łuk drzwi, okno, napis pokoju */
+      var x = r.x * S, y = r.y * S, w = r.w * S, h = r.h * S, out = [];
+      r.o.forEach(function (o) {
+        var flat = o.side === 'gora' || o.side === 'dol', n = neighbour(r, o.side), from = flat ? r.x : r.y, to = from + (flat ? r.w : r.h);
+        if (n && o.type === 'drzwi') { from = Math.max(from, flat ? n.x : n.y); to = Math.min(to, flat ? n.x + n.w : n.y + n.h); }
+        var size = Math.min(o.type === 'okno' ? 1.5 : 0.9, (to - from) * 0.8) * S, a = (from + to) / 2 * S - size / 2, depth = o.type === 'okno' ? 16 : size + 10;
+        out.push(flat ? { x: a - 6, y: o.side === 'gora' ? y : y + h - depth, w: size + 12, h: depth } : { x: o.side === 'lewo' ? x : x + w - depth, y: a - 6, w: depth, h: size + 12 });
+      });
+      var name = label(r), rows = (name.length > 11 && name.indexOf(' ') > 0 ? 2 : 1) + 1, size = Math.min(16 * u, w / 7.5, h / (rows + 1.2)), tw = Math.max(name.length / (rows > 2 ? 2 : 1), 9) * 0.6 * size;
+      out.push({ x: x + w / 2 - tw / 2, y: y + h / 2 - rows * size * 0.65, w: tw, h: rows * size * 1.3 });
+      return out;
+    }
     all.forEach(function (r) {
-      var x = r.x * S, y = r.y * S, w = r.w * S, h = r.h * S, fs = Math.min(12 * u, w / 7, h / 7), e = 17 * u + 14, t = 4 * u, k = 10 * u;
+      var x = r.x * S, y = r.y * S, w = r.w * S, h = r.h * S, fs = Math.min(12 * u, w / 7, h / 7), e = 17 * u + 14, t = 4 * u, k = 10 * u, gap = t + 2 * u;
       if (fs < 6 * u) return; /* pokój za mały na wymiary */
+      var bl = blockers(r), tx = len(r.w) + ' m', ty = len(r.h) + ' m', twx = tx.length * 0.6 * fs, twy = ty.length * 0.6 * fs, best = null;
+      function hit(rc) { return bl.reduce(function (a, b) { return a + ovl(rc, b); }, 0); }
+      ['T', 'B'].forEach(function (hs) { ['L', 'R'].forEach(function (vs) {
+        var hy = hs === 'T' ? y + e : y + h - e, vx = vs === 'L' ? x + e : x + w - e, y0 = hs === 'T' ? y + e + k : y + k, y1 = hs === 'T' ? y + h - k : y + h - e - k;
+        var lines = hit({ x: x + k, y: hy - t, w: w - 2 * k, h: 2 * t }) + hit({ x: vx - t, y: y0, w: 2 * t, h: y1 - y0 }), pick = function (n, make) { /* najlepsze miejsce napisu wzdłuż linii */
+          var bestF = null; [0.5, 0.35, 0.65, 0.2, 0.8].forEach(function (f, i) { var c = hit(make(f)) * 4 + i * 30; if (!bestF || c < bestF.c) bestF = { f: f, c: c }; }); return bestF; };
+        var ph = pick(0, function (f) { var cx = x + k + f * (w - 2 * k); return { x: cx - twx / 2, y: hs === 'T' ? hy - gap - fs : hy + gap, w: twx, h: fs }; });
+        var pv = pick(0, function (f) { var cy = y0 + f * (y1 - y0); return { x: vs === 'L' ? vx - gap - fs : vx + gap, y: cy - twy / 2, w: fs, h: twy }; });
+        var score = lines + ph.c + pv.c + (hs === 'B' ? 20 : 0) + (vs === 'R' ? 20 : 0);
+        if (!best || score < best.score) best = { score: score, hs: hs, vs: vs, hy: hy, vx: vx, y0: y0, y1: y1, fh: ph.f, fv: pv.f };
+      }); });
       var col = '#a33a10', halo = COLORS[r.key] || '#eeeeea', ft = { 'font-size': fs, 'font-family': 'sans-serif', fill: col, 'text-anchor': 'middle', stroke: halo, 'stroke-width': fs / 3.5, 'stroke-linejoin': 'round', 'paint-order': 'stroke', 'pointer-events': 'none' };
-      svg.appendChild(node('path', { d: 'M' + (x + k) + ' ' + (y + e) + 'H' + (x + w - k) + 'M' + (x + k) + ' ' + (y + e - t) + 'v' + 2 * t + 'M' + (x + w - k) + ' ' + (y + e - t) + 'v' + 2 * t +
-        'M' + (x + e) + ' ' + (y + e + k) + 'V' + (y + h - k) + 'M' + (x + e - t) + ' ' + (y + e + k) + 'h' + 2 * t + 'M' + (x + e - t) + ' ' + (y + h - k) + 'h' + 2 * t, stroke: col, 'stroke-width': 1.6 * u, fill: 'none', 'pointer-events': 'none' }));
-      svg.appendChild(node('text', Object.assign({ x: x + w / 2, y: y + e - t - 2 * u }, ft), len(r.w) + ' m'));
-      svg.appendChild(node('text', Object.assign({ transform: 'translate(' + (x + e - t - 2 * u) + ' ' + (y + (e + k + h - k) / 2) + ') rotate(-90)' }, ft), len(r.h) + ' m'));
+      svg.appendChild(node('path', { d: 'M' + (x + k) + ' ' + best.hy + 'H' + (x + w - k) + 'M' + (x + k) + ' ' + (best.hy - t) + 'v' + 2 * t + 'M' + (x + w - k) + ' ' + (best.hy - t) + 'v' + 2 * t +
+        'M' + best.vx + ' ' + best.y0 + 'V' + best.y1 + 'M' + (best.vx - t) + ' ' + best.y0 + 'h' + 2 * t + 'M' + (best.vx - t) + ' ' + best.y1 + 'h' + 2 * t, stroke: col, 'stroke-width': 1.6 * u, fill: 'none', 'pointer-events': 'none' }));
+      svg.appendChild(node('text', Object.assign({ x: x + k + best.fh * (w - 2 * k), y: best.hs === 'T' ? best.hy - gap : best.hy + gap + fs * 0.8 }, ft), tx));
+      svg.appendChild(node('text', Object.assign({ transform: 'translate(' + (best.vs === 'L' ? best.vx - gap : best.vx + gap + fs * 0.8) + ' ' + (best.y0 + best.fv * (best.y1 - best.y0)) + ') rotate(-90)' }, ft), ty));
     });
     /* napisy na wierzchu, z białą obwódką, żeby łuk drzwi ich nie przecinał */
     all.forEach(function (r) {
