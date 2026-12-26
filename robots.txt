@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://homeprojekt.cloud/sitemap.xml
+Sitemap: https://homeprojekt.eu/sitemap.xml
