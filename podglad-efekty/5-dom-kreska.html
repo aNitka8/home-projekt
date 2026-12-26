@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PODGLĄD 5: dom w kresce · Home Projekt</title>
+<style>
+:root{--tur:#1c6f7a;--ink:#102a2e;--bg:#eef3f3}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;
+background-image:linear-gradient(rgba(28,111,122,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(28,111,122,.07) 1px,transparent 1px);background-size:32px 32px}
+.gora{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 28px;background:rgba(238,243,243,.86);backdrop-filter:blur(8px);border-bottom:1px solid rgba(28,111,122,.15)}
+.gora b{font-family:"Caveat",cursive;font-style:italic;font-size:2rem;color:var(--tur);letter-spacing:.03em}
+.gora b span{font-family:Montserrat,system-ui,sans-serif;font-style:normal;font-weight:800;font-size:1.05rem;color:var(--ink);margin-left:10px}
+.gora a{color:var(--tur);font-size:.85rem;text-decoration:none;font-weight:600}
+.hero{position:relative;max-width:1280px;margin:0 auto;padding:60px 28px 40px;min-height:calc(100vh - 62px);display:grid;grid-template-columns:minmax(300px,.85fr) 1.35fr;align-items:center;gap:10px}
+.hero small{display:block;font-family:ui-monospace,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--tur);font-size:.72rem;margin-bottom:16px;font-weight:600}
+.hero h1{margin:0 0 18px;font-weight:400;font-size:clamp(2.2rem,4.4vw,4rem);line-height:1.04}
+.hero h1 b{color:var(--tur);font-weight:700}
+.hero .z{width:84px;height:3px;background:var(--ink);margin:0 0 22px}
+.hero p{color:rgba(16,42,46,.72);line-height:1.65;max-width:470px;margin:0 0 26px}
+.btn{display:inline-block;background:var(--tur);color:#fff;text-decoration:none;font-weight:700;padding:15px 26px;border-radius:6px;font-size:.95rem}
+.scena{position:relative;width:100%;aspect-ratio:1/.82;min-height:420px}
+.scena canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab}
+.scena canvas:active{cursor:grabbing}
+.wsk{position:absolute;left:0;right:0;bottom:2%;text-align:center;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);opacity:.6;pointer-events:none}
+.blad{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;color:var(--tur);font-size:.9rem}
+@media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:30px}.scena{aspect-ratio:1/.9}}
+</style></head><body>
+<div class="gora"><b>Home<span>PROJEKT</span></b><a href="index.html">← wszystkie podglądy</a></div>
+<section class="hero">
+<div><small>Podgląd 5 · dom w kresce</small>
+<h1>Projekt, który<br>da się <b>zbudować.</b></h1><div class="z"></div>
+<p>Home Projekt to biuro projektowe stworzone dla Ciebie. Od pierwszej koncepcji, przez pozwolenia i formalności, aż po nadzór na placu budowy.</p>
+<a class="btn" href="#">Zadzwoń: 602 847 698</a></div>
+<div class="scena" id="scena"><div class="blad" id="blad">Ten podgląd wymaga przeglądarki z grafiką 3D (WebGL).</div>
+<div class="wsk">przeciągnij, żeby obrócić · kliknij, żeby rozsunąć piętra</div></div>
+</section>
+<script src="three.min.js"></script>
+<script>
+(function(){
+"use strict";
+var T=THREE,box=document.getElementById('scena'),blad=document.getElementById('blad');
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var renderer;
+try{renderer=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){blad.style.display='flex';return}
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setClearColor(0x000000,0);
+box.insertBefore(renderer.domElement,box.firstChild);
+var scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,100);
+var CZ=0x111111,SZ=0x7d8789;
+var mUkryj=new T.MeshBasicMaterial({colorWrite:false,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+var lCz=new T.LineBasicMaterial({color:CZ}),lSz=new T.LineBasicMaterial({color:SZ});
+/* bryla: niewidoczne wypelnienie (zaslania linie z tylu) + czarne krawedzie */
+function K(w,h,d,x,y,z,par,szkic,tylkoLinie){
+ var g=new T.BoxGeometry(w,h,d),gr=new T.Group();gr.position.set(x,y,z);
+ if(!tylkoLinie)gr.add(new T.Mesh(g,mUkryj));
+ gr.add(new T.LineSegments(new T.EdgesGeometry(g),szkic?lSz:lCz));(par||scene).add(gr);return gr}
+var dom=new T.Group();scene.add(dom);
+var dol=new T.Group(),gora=new T.Group(),dach=new T.Group();dom.add(dol,gora,dach);
+var H1=1.2,H2=1.05,gx=.45,gy=H1+.16;
+K(7.0,.14,4.0,0,-.07,0,dol);
+K(4.6,.06,2.5,-.8,.03,-.1,dol,true);
+K(4.6,H1,.08,-.8,H1/2+.06,-1.31,dol);K(.08,H1,2.5,-3.1,H1/2+.06,-.1,dol);
+K(4.6,H1,.04,-.8,H1/2+.06,1.16,dol,true,true);K(.04,H1,2.5,1.5,H1/2+.06,-.1,dol,true,true);
+[-1.95,-.8,.35].forEach(function(x){K(.04,H1,.05,x,H1/2+.06,1.16,dol,true,true)});
+K(.05,H1,.05,1.5,H1/2+.06,-.1,dol,true,true);
+K(1.15,.28,.5,-2.2,.22,-.75,dol,true);K(1.15,.34,.1,-2.2,.38,-1.0,dol,true);K(.9,.05,.5,-.9,.32,.15,dol,true);K(.5,.5,.28,.8,.31,-1.05,dol,true);
+K(4.9,.1,2.8,-.8,H1+.11,-.05,dol);
+K(3.3,H2,2.3,gx,gy+H2/2,-.1,gora);
+K(2.7,H2*.7,.04,gx-.1,gy+H2*.5,1.07,gora,true,true);K(.04,H2*.72,2.0,gx+1.66,gy+H2*.5,-.1,gora,true,true);
+K(.04,H2*.7,.05,gx-.1,gy+H2*.5,1.08,gora,true,true);
+K(3.7,.07,2.7,gx,gy+H2+.06,-.05,dach);
+K(.07,H1+.12,.07,2.05,(H1+.12)/2,1.05,dol);
+K(1.9,.05,2.5,2.62,.025,-.1,dol);K(1.5,.04,2.1,2.62,.075,-.1,dol,true,true);
+K(.5,.06,.9,2.62,.1,1.35,dol,true);
+/* cienkie koło z podziałką, jak na rysunku */
+var uklad=new T.Group();scene.add(uklad);
+function kolo(r){var p=[];for(var i=0;i<=180;i++){var a=i/180*Math.PI*2;p.push(new T.Vector3(Math.cos(a)*r,-.3,Math.sin(a)*r))}uklad.add(new T.Line(new T.BufferGeometry().setFromPoints(p),lSz))}
+kolo(4.5);kolo(4.8);
+var ps=[];for(var i=0;i<120;i++){var a=i/120*Math.PI*2,r2=i%10===0?4.8:4.65;ps.push(new T.Vector3(Math.cos(a)*4.5,-.3,Math.sin(a)*4.5),new T.Vector3(Math.cos(a)*r2,-.3,Math.sin(a)*r2))}
+uklad.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(ps),lSz));
+var rotY=-.62,vel=0,drag=false,lx=0,rozsun=0,celR=0,mxN=0,myN=0,klik0=0,widoczny=true;
+var el=renderer.domElement;
+el.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;klik0=e.clientX+e.clientY*1e3;el.setPointerCapture&&el.setPointerCapture(e.pointerId)});
+addEventListener('pointerup',function(e){if(drag&&Math.abs((e.clientX+e.clientY*1e3)-klik0)<8){celR=celR?0:1}drag=false});
+addEventListener('pointermove',function(e){var r=box.getBoundingClientRect();mxN=((e.clientX-r.left)/r.width-.5)*2;myN=((e.clientY-r.top)/r.height-.5)*2;if(drag){vel=(e.clientX-lx)*.006;rotY+=vel;lx=e.clientX}},{passive:true});
+function zmiana(){var w=box.clientWidth,h=box.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();var k=w/h<1.1?1.28:1;cam.position.set(0,5.9*k,15.2*k);cam.lookAt(0,.75,0)}
+zmiana();new ResizeObserver(zmiana).observe(box);
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){widoczny=e[0].isIntersecting;if(widoczny)requestAnimationFrame(klatka)}).observe(box);
+var qp=new URLSearchParams(location.search);if(qp.has('rozsun'))celR=1;if(qp.has('kat'))rotY=parseFloat(qp.get('kat'));
+var t0=0;
+function klatka(t){
+ if(!widoczny)return;
+ var dt=Math.min((t-t0)/16.7||1,3);t0=t;
+ if(!drag){vel*=.94;rotY+=vel;if(!reduce&&!qp.has('kat'))rotY+=.0024*dt}
+ rozsun+=(celR-rozsun)*.07*dt;var ex=rozsun*rozsun*(3-2*rozsun);
+ gora.position.y=ex*1.05;dach.position.y=ex*2.1;
+ dom.rotation.y=rotY;uklad.rotation.y=-rotY*.35;
+ dom.rotation.x=-myN*.05;dom.rotation.z=mxN*.025;
+ renderer.render(scene,cam);requestAnimationFrame(klatka);
+}
+requestAnimationFrame(klatka);
+})();
+</script></body></html>
