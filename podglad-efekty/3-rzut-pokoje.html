@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PODGLĄD 3: rzut z pokojami · Home Projekt</title>
+<style>
+:root{--tur:#1c6f7a;--tur2:#3aa3b0;--zlo:#d4a72c;--ink:#102a2e;--bg:#eef3f3}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;
+background-image:linear-gradient(rgba(28,111,122,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(28,111,122,.07) 1px,transparent 1px);background-size:32px 32px}
+.gora{display:flex;justify-content:space-between;align-items:center;padding:12px 28px;background:rgba(238,243,243,.86);backdrop-filter:blur(8px);border-bottom:1px solid rgba(28,111,122,.15)}
+.gora b{font-family:"Caveat",cursive;font-style:italic;font-size:2rem;color:var(--tur);letter-spacing:.03em}
+.gora b span{font-family:Montserrat,system-ui,sans-serif;font-style:normal;font-weight:800;font-size:1.05rem;color:var(--ink);margin-left:10px}
+.gora a{color:var(--tur);font-size:.85rem;text-decoration:none;font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:44px 24px 60px;display:grid;grid-template-columns:minmax(240px,.8fr) 1.8fr;gap:36px;align-items:start}
+.tekst small{display:block;font-family:ui-monospace,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--tur);font-size:.72rem;margin-bottom:14px;font-weight:600}
+.tekst h1{margin:0 0 16px;font-weight:400;font-size:clamp(1.9rem,3.2vw,3rem);line-height:1.1}
+.tekst h1 b{color:var(--tur)}
+.tekst p{color:rgba(16,42,46,.7);line-height:1.6;margin:0 0 22px}
+.lista{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.lista li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.55);border:1px solid rgba(28,111,122,.12);font-size:.92rem;cursor:pointer;transition:all .25s}
+.lista li span{font-family:ui-monospace,Consolas,monospace;color:var(--tur);font-weight:600;font-size:.85rem}
+.lista li.on{background:#fff;border-color:var(--zlo);box-shadow:0 8px 20px -10px rgba(212,167,44,.6);transform:translateX(4px)}
+.suma{margin-top:14px;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tur)}
+.karta{position:relative;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.95),rgba(255,255,255,.55));border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:0 30px 60px -24px rgba(28,111,122,.35),0 0 0 1px rgba(28,111,122,.10);padding:26px}
+.karta svg{display:block;width:100%;height:auto}
+.s{fill:none;stroke:var(--tur);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:rysuj 1.5s cubic-bezier(.4,.1,.2,1) forwards}
+.zewn{stroke-width:7;stroke-opacity:.85;animation-duration:2.4s}
+.wewn{stroke-width:2.6;stroke-opacity:.7;animation-delay:1s}
+.okno{stroke:var(--zlo);stroke-width:6;stroke-linecap:butt;animation-delay:1.9s;animation-duration:.8s}
+@keyframes rysuj{to{stroke-dashoffset:0}}
+.pok{fill:rgba(58,163,176,0);stroke:none;cursor:pointer;transition:fill .25s}
+.pok:hover,.pok.on{fill:rgba(58,163,176,.22)}
+.nazwa{font-family:ui-monospace,Consolas,monospace;font-size:11px;letter-spacing:.12em;fill:var(--tur);text-anchor:middle;pointer-events:none;opacity:0;animation:poj .6s 2.3s forwards}
+.m2{font-family:ui-monospace,Consolas,monospace;font-size:10px;fill:rgba(16,42,46,.55);text-anchor:middle;pointer-events:none;opacity:0;animation:poj .6s 2.6s forwards}
+@keyframes poj{to{opacity:1}}
+.wym{font-family:ui-monospace,Consolas,monospace;font-size:11px;fill:var(--tur);text-anchor:middle;opacity:0;animation:poj .6s 2.8s forwards}
+.wl{stroke:var(--tur);stroke-width:1.2;fill:none;opacity:0;animation:poj .6s 2.8s forwards}
+.dym{position:absolute;pointer-events:none;background:rgba(16,42,46,.94);color:#fff;padding:11px 14px;border-radius:12px;min-width:170px;box-shadow:0 14px 30px -10px rgba(0,0,0,.4);opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s;z-index:3;font-size:.86rem;line-height:1.45}
+.dym.on{opacity:1;transform:none}
+.dym b{display:block;font-size:.98rem;color:#fff;margin-bottom:2px}
+.dym em{font-style:normal;color:#e8be46;font-family:ui-monospace,Consolas,monospace;letter-spacing:.06em;font-size:.82rem}
+.dym span{display:block;color:rgba(255,255,255,.75);font-size:.8rem;margin-top:4px}
+.przyp{margin-top:12px;font-size:.78rem;color:rgba(16,42,46,.55);font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em}
+@media (max-width:860px){main{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.s,.nazwa,.m2,.wym,.wl{animation:none!important;stroke-dashoffset:0;opacity:1}}
+</style></head><body>
+<div class="gora"><b>Home<span>PROJEKT</span></b><a href="index.html">← wszystkie podglądy</a></div>
+<main>
+<div class="tekst"><small>Podgląd 3 · najedź na pokój</small>
+<h1>Zobacz swój dom <b>zanim</b> powstanie.</h1>
+<p>Rzut rysuje się sam. Najedź na pokój, a podświetli się i pokaże metraż. Taki przykładowy rzut mógłby stać na Twojej stronie jako wizytówka pracy.</p>
+<ul class="lista" id="lista"></ul>
+<div class="suma" id="suma"></div>
+<div class="przyp">Przykładowy rzut, parter 12,0 × 8,0 m</div>
+</div>
+<div class="karta" id="karta">
+<svg viewBox="-30 -34 660 470" id="svg" role="img" aria-label="Przykładowy rzut parteru z pokojami">
+<g id="pokoje"></g>
+<g id="kontury">
+<rect class="s zewn" pathLength="1" x="0" y="0" width="600" height="400"/>
+<path class="s wewn" pathLength="1" d="M300 0 V240 M300 120 H480 M480 0 V400 M0 240 H600 M210 240 V400 M360 240 V400"/>
+<path class="s okno" pathLength="1" d="M60 0 H140 M340 0 H420 M520 0 H570 M0 290 V350 M600 290 V350 M240 400 H330"/>
+</g>
+<g id="napisy"></g>
+<path class="wl" d="M0 -18 H600 M0 -26 V-10 M600 -26 V-10"/><text class="wym" x="300" y="-22">12,00 m</text>
+<path class="wl" d="M-18 0 V400 M-26 0 H-10 M-26 400 H-10"/><text class="wym" x="-24" y="200" transform="rotate(-90 -24 200)">8,00 m</text>
+</svg>
+<div class="dym" id="dym"></div>
+</div>
+</main>
+<script>
+(function(){
+var P=[
+ {n:'Salon',x:0,y:0,w:300,h:240,opis:'Część dzienna z dużym oknem na ogród.',oknem:'okno 2,0 × 1,5 m'},
+ {n:'Kuchnia',x:300,y:0,w:180,h:120,opis:'Otwarta na salon, z wyspą.',oknem:'okno nad blatem'},
+ {n:'Hol',x:480,y:0,w:120,h:240,opis:'Wejście, szatnia, schody.',oknem:'drzwi zewnętrzne'},
+ {n:'Sypialnia',x:0,y:240,w:210,h:160,opis:'Cicha strona domu, od wschodu.',oknem:'okno 1,5 × 1,5 m'},
+ {n:'Gabinet',x:210,y:240,w:150,h:160,opis:'Miejsce do pracy w domu.',oknem:'okno 1,2 × 1,5 m'},
+ {n:'Łazienka',x:360,y:240,w:120,h:160,opis:'Prysznic bez progu, ogrzewanie podłogowe.',oknem:'okno 0,6 × 0,6 m'},
+ {n:'Gosp.',x:480,y:240,w:120,h:160,opis:'Pomieszczenie gospodarcze: rozdzielacz, kocioł, pralnia.',oknem:'bez okna'}];
+/* kuchnia ma dodatkowy pokoj 300..480 x 120..240 = jadalnia */
+P.push({n:'Jadalnia',x:300,y:120,w:180,h:120,opis:'Stół dla sześciu osób.',oknem:'okno w narożniku'});
+var g=document.getElementById('pokoje'),nap=document.getElementById('napisy'),ul=document.getElementById('lista'),dym=document.getElementById('dym'),karta=document.getElementById('karta'),svg=document.getElementById('svg');
+var NS='http://www.w3.org/2000/svg',suma=0;
+P.forEach(function(p,i){
+ p.m2=(p.w*p.h)/2500;suma+=p.m2;var f=p.m2.toFixed(1).replace('.',',')+' m²';
+ var r=document.createElementNS(NS,'rect');r.setAttribute('class','pok');r.setAttribute('x',p.x);r.setAttribute('y',p.y);r.setAttribute('width',p.w);r.setAttribute('height',p.h);r.dataset.i=i;g.appendChild(r);p.el=r;
+ var t=document.createElementNS(NS,'text');t.setAttribute('class','nazwa');t.setAttribute('x',p.x+p.w/2);t.setAttribute('y',p.y+p.h/2-2);t.textContent=p.n.toUpperCase();nap.appendChild(t);
+ var t2=document.createElementNS(NS,'text');t2.setAttribute('class','m2');t2.setAttribute('x',p.x+p.w/2);t2.setAttribute('y',p.y+p.h/2+14);t2.textContent=f;nap.appendChild(t2);
+ var li=document.createElement('li');li.innerHTML=p.n+'<span>'+f+'</span>';ul.appendChild(li);p.li=li;
+ function on(e){akt(i,e)}function off(){akt(-1)}
+ r.addEventListener('pointerenter',on);r.addEventListener('pointermove',on);r.addEventListener('pointerleave',off);
+ li.addEventListener('pointerenter',function(){akt(i)});li.addEventListener('pointerleave',off);
+});
+document.getElementById('suma').textContent='Razem: '+suma.toFixed(1).replace('.',',')+' m² powierzchni użytkowej';
+function akt(i,e){
+ P.forEach(function(p,j){p.el.classList.toggle('on',j===i);p.li.classList.toggle('on',j===i)});
+ if(i<0){dym.classList.remove('on');return}
+ var p=P[i];dym.innerHTML='<b>'+p.n+'</b><em>'+p.m2.toFixed(1).replace('.',',')+' m²</em><span>'+p.opis+'</span><span>'+p.oknem+'</span>';
+ var kr=karta.getBoundingClientRect(),sr=svg.getBoundingClientRect(),k=sr.width/660;
+ var cx=sr.left-kr.left+(p.x+30+p.w/2)*k,cy=sr.top-kr.top+(p.y+34+p.h/2)*k;
+ dym.style.left=Math.min(Math.max(cx-85,8),kr.width-190)+'px';dym.style.top=Math.max(cy+12,8)+'px';dym.classList.add('on');
+}
+})();
+</script></body></html>
