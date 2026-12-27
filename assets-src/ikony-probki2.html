@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#eef0ed;font-family:'Montserrat',sans-serif;color:#1b2e29}
+body{width:1200px;height:900px;box-sizing:border-box;padding:24px 50px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 40px}
+.c{text-align:center}
+.t{font-weight:800;font-size:19px;margin-bottom:8px}
+.s{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:12px;height:70px}
+.ic{width:260px;height:260px;border-radius:58px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;margin:0 auto}
+.sm .ic{margin:0}
+.z64 .ic{zoom:.246}.z32 .ic{zoom:.123}.z16 .ic{zoom:.0615}
+.script{font-family:'Caveat',cursive;font-weight:700;line-height:.8}
+.bold{font-weight:800;line-height:1;letter-spacing:-.04em}
+.g{background:#f2b705;border-radius:99px}
+.T{background:#1c6f7a;color:#fff}
+.W{background:#fff;color:#1c6f7a;box-shadow:inset 0 0 0 8px #1c6f7a}
+.G{background:#eef0ed;color:#1c6f7a;box-shadow:inset 0 0 0 8px #1c6f7a;background-image:linear-gradient(#c9d0cb 2px,transparent 2px),linear-gradient(90deg,#c9d0cb 2px,transparent 2px);background-size:26px 26px}
+</style></head><body><div class="grid" id="g"></div>
+<script>
+const defs=[
+ ['A1 · „Hp” pismem, obie litery',`<div class="ic T"><div class="script" style="font-size:190px;margin-top:4px">Hp</div><div class="g" style="width:150px;height:12px;margin-top:10px"></div></div>`],
+ ['A2 · „H” pismem + „P” grube (jak logo)',`<div class="ic T"><div style="display:flex;align-items:baseline;gap:6px"><span class="script" style="font-size:200px">H</span><span class="bold" style="font-size:112px">P</span></div><div class="g" style="width:150px;height:12px;margin-top:14px"></div></div>`],
+ ['A3 · „H” pismem + złote „P”',`<div class="ic T"><div style="display:flex;align-items:baseline;gap:6px"><span class="script" style="font-size:200px;color:#fff">H</span><span class="bold" style="font-size:112px;color:#f2b705">P</span></div></div>`],
+ ['D · okrąg, „Hp” pismem',`<div class="ic" style="background:transparent;overflow:visible"><div class="T" style="width:250px;height:250px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column"><div class="script" style="font-size:170px;margin-top:2px">Hp</div><div class="g" style="width:110px;height:10px;margin-top:8px"></div></div></div>`],
+ ['E · „HP” z dachem',`<div class="ic T"><svg width="170" height="60" viewBox="0 0 170 60" style="margin-bottom:10px"><path d="M8 54 85 8l77 46" fill="none" stroke="#f2b705" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="bold" style="font-size:96px">HP</div></div>`],
+ ['F · kratka firmowa, „Hp” turkus',`<div class="ic G"><div class="script" style="font-size:190px;margin-top:4px">Hp</div><div class="g" style="width:150px;height:12px;margin-top:10px"></div></div>`],
+];
+document.getElementById('g').innerHTML=defs.map(d=>`<div class="c"><div class="t">${d[0]}</div>${d[1]}<div class="s"><div class="sm z64">${d[1]}</div><div class="sm z32">${d[1]}</div><div class="sm z16">${d[1]}</div></div></div>`).join('');
+</script></body></html>

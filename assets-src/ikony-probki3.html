@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#eef0ed;font-family:'Montserrat',sans-serif;color:#1b2e29}
+body{width:1200px;height:560px;box-sizing:border-box;padding:24px 50px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.c{text-align:center}.t{font-weight:800;font-size:19px;margin-bottom:10px}
+.s{display:flex;gap:14px;justify-content:center;align-items:center;margin-top:14px;height:70px}
+svg{display:block;margin:0 auto}
+</style></head><body><div class="grid" id="g"></div>
+<script>
+const defs=`<svg width="0" height="0" style="position:absolute"><defs>
+<pattern id="gr" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#fff"/><path d="M0 0H14M0 0V14" stroke="#111" stroke-width="2.4" fill="none"/></pattern>
+<pattern id="di" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#fff"/><path d="M7 1 13 7 7 13 1 7z" fill="#111"/></pattern>
+</defs></svg>`;
+function icon(bg,stroke,extra,size){
+ return `<svg width="${size}" height="${size}" viewBox="0 0 260 260"><rect x="4" y="4" width="252" height="252" rx="56" fill="${bg}" ${stroke?`stroke="${stroke}" stroke-width="8"`:''}/>${extra}
+ <text x="26" y="184" font-family="Montserrat" font-weight="900" font-size="134" fill="url(#gr)" stroke="#111" stroke-width="7" paint-order="stroke" stroke-linejoin="round">H</text>
+ <text x="140" y="184" font-family="Montserrat" font-weight="900" font-size="134" fill="url(#di)" stroke="#111" stroke-width="7" paint-order="stroke" stroke-linejoin="round">P</text></svg>`;}
+const roof=`<path d="M44 70 130 28 216 70" fill="none" stroke="#f2b705" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`;
+const bar=`<rect x="60" y="214" width="140" height="10" rx="5" fill="#f2b705"/>`;
+const v=[
+ ['1 · jak Twoje logo na białym',(s)=>icon('#fff','#1c6f7a','',s)],
+ ['2 · na turkusie',(s)=>icon('#1c6f7a','', '',s)],
+ ['3 · na turkusie ze złotym dachem',(s)=>icon('#1c6f7a','',roof,s)],
+];
+document.getElementById('g').innerHTML=defs+v.map(d=>`<div class="c"><div class="t">${d[0]}</div>${d[1](260)}<div class="s">${d[1](64)}${d[1](32)}${d[1](16)}</div></div>`).join('');
+</script></body></html>

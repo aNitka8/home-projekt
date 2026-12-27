@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#eef0ed;font-family:Arial,sans-serif;color:#1b2e29;width:1000px;height:520px}
+.row{display:flex;gap:70px;padding:30px 80px}.c{text-align:center;width:360px}.t{font-weight:bold;font-size:20px;margin-bottom:12px}
+.s{display:flex;gap:16px;justify-content:center;align-items:center;margin-top:16px;height:70px}
+svg{display:block;margin:0 auto}
+</style></head><body><div class="row" id="r"></div>
+<script>
+const defs=`<svg width="0" height="0" style="position:absolute"><defs><pattern id="gr" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#fff"/><path d="M0 0H16M0 0V16" stroke="#111" stroke-width="3" fill="none"/></pattern></defs></svg>`;
+function ic(bg,ring,sz){return `<svg width="${sz}" height="${sz}" viewBox="0 0 260 260"><rect x="4" y="4" width="252" height="252" rx="56" fill="${bg}" ${ring?`stroke="${ring}" stroke-width="8"`:''}/><text x="130" y="205" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="215" fill="url(#gr)" stroke="#111" stroke-width="9" paint-order="stroke" stroke-linejoin="round">H</text></svg>`}
+const v=[['1 · „H” w kratkę na turkusie',s=>ic('#1c6f7a','',s)],['2 · „H” w kratkę na białym',s=>ic('#fff','#1c6f7a',s)]];
+document.getElementById('r').innerHTML=defs+v.map(d=>`<div class="c"><div class="t">${d[0]}</div>${d[1](260)}<div class="s">${d[1](64)}${d[1](32)}${d[1](16)}</div></div>`).join('');
+</script></body></html>
