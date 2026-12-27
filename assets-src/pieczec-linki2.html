@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1260px;height:560px;background:#e5ddd5;font-family:Segoe UI,Arial,sans-serif;color:#111}
+.row{display:flex;gap:18px;padding:18px 22px}
+.col{width:290px}
+h4{margin:0 0 8px;font-size:18px;color:#1c6f7a}
+.tab{background:#dfe3e8;border-radius:10px 10px 0 0;height:36px;display:flex;align-items:flex-end;padding-left:8px}
+.t1{background:#fff;border-radius:8px 8px 0 0;height:30px;width:230px;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:12px}
+.fav{width:16px;height:16px;border-radius:50%;background-repeat:no-repeat;flex:none}
+.url{background:#fff;height:30px;border-radius:0 0 10px 10px;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#333;margin-bottom:14px;box-shadow:0 1px 3px #0002}
+.bub{background:#d9fdd3;border-radius:12px;padding:5px;box-shadow:0 1px 2px #0003}
+.card{background:#c9efc2;border-radius:8px;overflow:hidden}
+.im{height:170px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.im img{height:170px}
+.ct{padding:7px 9px 9px}.ct b{display:block;font-size:13px;line-height:1.25}.ct span{display:block;font-size:11.5px;color:#4a5a4a;margin-top:3px}
+.ct i{display:block;font-size:11px;color:#6a7a6a;margin-top:3px;font-style:normal}
+.lk{padding:5px 5px 1px;font-size:13px;color:#027eb5}
+</style></head><body><div class="row" id="r"></div>
+<script>
+const items=[['A · równy domek','pieczec-a.png'],['B · odręczny domek','pieczec-b.png'],['C · pieczęć z hasłem','pieczec-c.png'],['D · pieczęć: tylko Home PROJEKT','pieczec-d.png']];
+const sc=16/745;
+document.getElementById('r').innerHTML=items.map(([n,f])=>`<div class="col"><h4>${n}</h4>
+<div class="tab"><div class="t1"><span class="fav" style="background-image:url(${f});background-size:${1800*sc}px auto;background-position:${-527*sc}px ${-47*sc}px"></span><span>Home Projekt – Anita Uchnast-Klimczyk | Biuro pr…</span></div></div>
+<div class="url">🔒 homeprojekt.eu</div>
+<div class="bub"><div class="card"><div class="im"><img src="${f}"></div><div class="ct"><b>Home Projekt – Anita Uchnast-Klimczyk | Biuro projektowe</b><span>Biuro projektowe Home Projekt: projekty budynków, adaptacje, kierownik budowy…</span><i>homeprojekt.eu</i></div></div><div class="lk">https://homeprojekt.eu</div></div></div>`).join('');
+</script></body></html>
